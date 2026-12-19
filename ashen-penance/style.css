@@ -1,0 +1,558 @@
+:root {
+  --obsidian-void: #050407;
+  --obsidian-frame: #120f17;
+  --obsidian-glass: rgba(14, 11, 20, 0.56);
+  --crimson-edge: #a8162c;
+  --crimson-bright: #e02844;
+  --gold-dim: #9e7b38;
+  --gold-bright: #e6bd67;
+  --bone-text: #e0d6c5;
+
+  --sat: env(safe-area-inset-top, 0px);
+  --sar: env(safe-area-inset-right, 0px);
+  --sab: env(safe-area-inset-bottom, 0px);
+  --sal: env(safe-area-inset-left, 0px);
+
+  --btn-size: clamp(54px, 16vmin, 72px);
+  --dpad-w: clamp(58px, 17vmin, 78px);
+  --dpad-h: clamp(54px, 15vmin, 70px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  overscroll-behavior: none;
+  position: fixed;
+  inset: 0;
+  background-color: var(--obsidian-void);
+  color: var(--bone-text);
+  font-family: Georgia, "Times New Roman", serif;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+#viewport {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  padding: var(--sat) var(--sar) var(--sab) var(--sal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  touch-action: none;
+  background:
+    radial-gradient(circle at 50% 45%, #160c13 0%, #09070c 55%, #040306 100%);
+}
+
+#canvas-frame {
+  position: relative;
+  width: min(
+    calc(100vw - var(--sal) - var(--sar)),
+    calc((100dvh - var(--sat) - var(--sab)) * 16 / 9)
+  );
+  height: min(
+    calc(100dvh - var(--sat) - var(--sab)),
+    calc((100vw - var(--sal) - var(--sar)) * 9 / 16)
+  );
+  aspect-ratio: 16 / 9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #08070b;
+  box-shadow:
+    0 0 0 1px rgba(158, 123, 56, 0.35),
+    0 0 42px rgba(107, 16, 32, 0.22),
+    0 20px 60px rgba(0, 0, 0, 0.9);
+}
+
+#game-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
+  cursor: crosshair;
+  touch-action: none;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: -webkit-crisp-edges;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* =========================================================
+   Сенсорное управление (появляется на тач-устройствах)
+   ========================================================= */
+.touch-controls {
+  position: fixed;
+  inset: var(--sat) var(--sar) var(--sab) var(--sal);
+  display: none;
+  pointer-events: none;
+  z-index: 20;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.touch-controls.visible {
+  display: block;
+}
+
+/* Верхний правый угол: Рестарт и Пауза */
+.utility-controls {
+  position: absolute;
+  top: clamp(8px, 2vmin, 14px);
+  right: clamp(10px, 2.5vmin, 18px);
+  display: flex;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.touch-btn {
+  appearance: none;
+  border: 1.5px solid rgba(158, 123, 56, 0.58);
+  background: var(--obsidian-glass);
+  color: var(--bone-text);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  box-shadow:
+    inset 0 0 12px rgba(0, 0, 0, 0.55),
+    0 3px 12px rgba(0, 0, 0, 0.45);
+  transition: transform 0.06s ease-out, background-color 0.06s ease-out, border-color 0.06s ease-out;
+}
+
+.utility-btn {
+  width: clamp(36px, 9vmin, 44px);
+  height: clamp(36px, 9vmin, 44px);
+  border-radius: 10px;
+}
+
+.utility-btn svg {
+  width: 56%;
+  height: 56%;
+  fill: var(--bone-text);
+  pointer-events: none;
+}
+
+.utility-btn-debug {
+  opacity: 0.65;
+  border-color: rgba(158, 123, 56, 0.42);
+}
+
+.utility-btn-debug span {
+  font-family: monospace;
+  font-size: clamp(8px, 2vmin, 10px);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--bone-text);
+  pointer-events: none;
+}
+
+.utility-btn-debug.debug-active {
+  opacity: 1;
+  border-color: #3dff7f;
+  background: rgba(24, 64, 38, 0.72);
+}
+
+.utility-btn-debug.debug-active span {
+  color: #3dff7f;
+}
+
+.utility-btn-mute.mute-active {
+  opacity: 0.45;
+  border-color: rgba(201, 29, 54, 0.72);
+}
+
+/* Компактные кнопки Вверх / Вниз над D-Pad для удара вверх и отскока от шипов */
+.vertical-aim-zone {
+  position: absolute;
+  left: clamp(20px, 4vmin, 34px);
+  bottom: calc(var(--dpad-h) + clamp(36px, 7vmin, 48px));
+  display: flex;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.aim-btn {
+  width: clamp(38px, 10vmin, 48px);
+  height: clamp(34px, 8.5vmin, 42px);
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* Левая зона: Движение Влево / Вправо с расширенным общим хитбоксом */
+.dpad-zone {
+  position: absolute;
+  left: clamp(6px, 2vmin, 18px);
+  bottom: clamp(6px, 2vmin, 16px);
+  padding: 18px 14px 12px 14px;
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 2.5vmin, 16px);
+  pointer-events: auto;
+  touch-action: none;
+  border-radius: 22px;
+}
+
+.dpad-btn {
+  width: var(--dpad-w);
+  height: var(--dpad-h);
+  border-radius: 16px;
+  border: 1.5px solid rgba(158, 123, 56, 0.58);
+  background: var(--obsidian-glass);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  box-shadow:
+    inset 0 0 14px rgba(0, 0, 0, 0.55),
+    0 4px 14px rgba(0, 0, 0, 0.45);
+  transition: transform 0.06s ease-out, background-color 0.06s ease-out, border-color 0.06s ease-out;
+}
+
+.dpad-btn svg {
+  width: 48%;
+  height: 48%;
+  fill: var(--bone-text);
+}
+
+.dpad-btn.is-pressed {
+  transform: scale(0.93);
+  background: rgba(158, 123, 56, 0.34);
+  border-color: var(--gold-bright);
+  box-shadow:
+    0 0 14px rgba(230, 189, 103, 0.35),
+    inset 0 0 10px rgba(230, 189, 103, 0.25);
+}
+
+/* Правая зона: дуга из 3 кнопок (Атака, Рывок, Прыжок) */
+.action-arc {
+  position: absolute;
+  right: clamp(14px, 3vmin, 26px);
+  bottom: clamp(14px, 3vmin, 24px);
+  width: calc(var(--btn-size) * 2.45);
+  height: calc(var(--btn-size) * 2.3);
+  pointer-events: none;
+}
+
+.action-btn {
+  position: absolute;
+  width: var(--btn-size);
+  height: var(--btn-size);
+  border-radius: 50%;
+  gap: 2px;
+}
+
+.action-btn svg {
+  width: 42%;
+  height: 42%;
+  fill: currentColor;
+  pointer-events: none;
+}
+
+.action-btn span {
+  font-family: monospace;
+  font-size: clamp(8px, 2vmin, 10px);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+/* Дуга под большой палец правой руки */
+.btn-jump {
+  right: 0;
+  bottom: 0;
+  border-color: rgba(224, 214, 197, 0.62);
+  color: #f0e9dc;
+}
+
+.btn-attack {
+  right: calc(var(--btn-size) * 1.18);
+  bottom: calc(var(--btn-size) * 0.26);
+  border-color: rgba(201, 29, 54, 0.72);
+  color: #f4d9dd;
+}
+
+.btn-dash {
+  right: calc(var(--btn-size) * 0.28);
+  bottom: calc(var(--btn-size) * 1.18);
+  border-color: rgba(204, 163, 82, 0.72);
+  color: #f2dfb5;
+}
+
+.btn-heal {
+  width: calc(var(--btn-size) * 0.78);
+  height: calc(var(--btn-size) * 0.78);
+  right: calc(var(--btn-size) * 1.42);
+  bottom: calc(var(--btn-size) * 1.32);
+  border-color: rgba(201, 29, 54, 0.68);
+  color: #f5d487;
+}
+
+.touch-btn.is-pressed {
+  transform: scale(0.92);
+  background: rgba(158, 123, 56, 0.34);
+  border-color: var(--gold-bright);
+  box-shadow: 0 0 16px rgba(230, 189, 103, 0.35);
+}
+
+.btn-attack.is-pressed {
+  background: rgba(168, 22, 44, 0.48);
+  border-color: var(--crimson-bright);
+  box-shadow: 0 0 16px rgba(224, 40, 68, 0.45);
+}
+
+.btn-jump.is-pressed {
+  background: rgba(216, 207, 192, 0.32);
+  border-color: #ffffff;
+  box-shadow: 0 0 16px rgba(240, 233, 220, 0.35);
+}
+
+@media (max-height: 410px) {
+  :root {
+    --btn-size: clamp(46px, 14.5vmin, 60px);
+    --dpad-w: clamp(50px, 15.5vmin, 66px);
+    --dpad-h: clamp(46px, 14vmin, 58px);
+  }
+
+  .dpad-zone {
+    left: clamp(4px, 1.5vmin, 12px);
+    bottom: clamp(4px, 1.5vmin, 10px);
+    padding: 12px 10px 8px 10px;
+    gap: 8px;
+  }
+
+  .action-arc {
+    right: clamp(10px, 2vmin, 18px);
+    bottom: clamp(8px, 2vmin, 14px);
+    width: calc(var(--btn-size) * 2.35);
+    height: calc(var(--btn-size) * 2.18);
+  }
+
+  .utility-controls {
+    top: 6px;
+    right: 8px;
+    gap: 6px;
+  }
+
+  .utility-btn {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+/* =========================================================
+   Выбор реликвии между Боссом 1 и Локацией 2
+   ========================================================= */
+.relic-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: calc(14px + var(--sat)) calc(18px + var(--sar)) calc(14px + var(--sab)) calc(18px + var(--sal));
+  background: rgba(6, 4, 10, 0.86);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  touch-action: none;
+}
+
+.relic-overlay.active {
+  display: flex;
+}
+
+.relic-panel {
+  width: min(680px, 100%);
+  padding: clamp(14px, 3vmin, 24px);
+  text-align: center;
+  background: rgba(16, 12, 22, 0.96);
+  border: 1px solid rgba(158, 123, 56, 0.72);
+  box-shadow:
+    0 0 0 1px rgba(168, 22, 44, 0.3),
+    0 20px 60px rgba(0, 0, 0, 0.9);
+}
+
+.relic-kicker {
+  font-family: monospace;
+  font-size: clamp(9px, 2vmin, 11px);
+  letter-spacing: 0.16em;
+  color: var(--gold-bright);
+  margin-bottom: 6px;
+}
+
+.relic-heading {
+  font-size: clamp(15px, 3.6vmin, 22px);
+  color: #f5efe4;
+  margin-bottom: clamp(12px, 2.8vmin, 20px);
+}
+
+.relic-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(8px, 2vmin, 14px);
+}
+
+.relic-card {
+  appearance: none;
+  cursor: pointer;
+  text-align: left;
+  padding: clamp(10px, 2.2vmin, 16px);
+  background: linear-gradient(180deg, rgba(28, 22, 38, 0.92) 0%, rgba(16, 12, 22, 0.96) 100%);
+  border: 1.5px solid rgba(158, 123, 56, 0.55);
+  color: var(--bone-text);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  touch-action: manipulation;
+  transition: transform 0.1s ease, border-color 0.1s ease, box-shadow 0.1s ease;
+}
+
+.relic-card:hover,
+.relic-card:focus-visible,
+.relic-card:active {
+  outline: none;
+  transform: translateY(-2px);
+  border-color: var(--gold-bright);
+  box-shadow:
+    0 0 18px rgba(204, 163, 82, 0.28),
+    inset 0 0 14px rgba(168, 22, 44, 0.2);
+}
+
+.relic-card-key {
+  font-family: monospace;
+  font-size: clamp(9px, 1.9vmin, 11px);
+  color: var(--crimson-bright);
+  font-weight: 700;
+}
+
+.relic-card-name {
+  font-family: Georgia, serif;
+  font-size: clamp(12px, 2.6vmin, 15px);
+  font-weight: 700;
+  color: #f5efe4;
+}
+
+.relic-card-desc {
+  font-family: monospace;
+  font-size: clamp(9px, 2vmin, 11px);
+  line-height: 1.38;
+  color: #cfc5b4;
+}
+
+.relic-hint {
+  margin-top: clamp(10px, 2vmin, 14px);
+  font-family: monospace;
+  font-size: clamp(9px, 1.9vmin, 11px);
+  color: #a69c8e;
+}
+
+/* =========================================================
+   Заглушка вертикальной ориентации (Portrait)
+   ========================================================= */
+.rotate-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: calc(20px + var(--sat)) calc(20px + var(--sar)) calc(20px + var(--sab)) calc(20px + var(--sal));
+  background: radial-gradient(circle at 50% 45%, #190d16 0%, #09070c 65%, #040306 100%);
+  touch-action: none;
+}
+
+.rotate-overlay.active {
+  display: flex;
+}
+
+@media (orientation: portrait) {
+  .rotate-overlay {
+    display: flex;
+  }
+}
+
+.rotate-card {
+  max-width: 320px;
+  width: 100%;
+  padding: 28px 22px;
+  text-align: center;
+  background: rgba(16, 12, 22, 0.92);
+  border: 1px solid rgba(158, 123, 56, 0.65);
+  box-shadow:
+    0 0 0 1px rgba(168, 22, 44, 0.25),
+    0 18px 48px rgba(0, 0, 0, 0.85);
+}
+
+.rotate-icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 14px;
+  color: var(--bone-text);
+  animation: tilt-phone 2.2s ease-in-out infinite;
+}
+
+.rotate-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.rotate-kicker {
+  font-family: monospace;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: var(--crimson-bright);
+  margin-bottom: 8px;
+}
+
+.rotate-title {
+  font-size: 20px;
+  line-height: 1.3;
+  color: #f0e9dc;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.rotate-sub {
+  font-family: monospace;
+  font-size: 12px;
+  line-height: 1.45;
+  color: #bfb4a2;
+}
+
+@keyframes tilt-phone {
+  0%, 18% {
+    transform: rotate(0deg);
+  }
+  50%, 72% {
+    transform: rotate(-90deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}

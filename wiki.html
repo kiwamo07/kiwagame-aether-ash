@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Legacy of the Ancients (v1.0): Википедия игры</title>
+<style>
+  /* KIwagame: Aether & Ash Compendium - Aged Parchment & Charcoal Ash Theme
+   * Sharp corners (0px), zero pure white, zero purple-on-black, zero shadows,
+   * zero gradients, zero side-stripes, zero emojis.
+   */
+  :root {
+    --bg: #e4dac5;
+    --paper: #efe6d4;
+    --sidebar: #dcd0b8;
+    --ink: #221d17;
+    --muted: #5d5347;
+    --border: #9c8f79;
+    --border-soft: #c2b59d;
+    --accent: #9a421b;
+    --accent-bg: #e4d4b7;
+    --header-bg: #d9ccb2;
+    --infobox-bg: #e7decb;
+    --infobox-head: #2b251e;
+    --infobox-head-fg: #efe6d4;
+    --gold: #7a5614;
+    --gold-bg: #e7dab9;
+    --purple: #2f5f63;
+    --purple-bg: #d4e0de;
+    --danger: #8e2e22;
+    --danger-bg: #e9d0ca;
+    --good: #2c5b39;
+    --good-bg: #d4dfd3;
+    --table-stripe: #e8decb;
+    --font-serif: Georgia, "Palatino Linotype", "Book Antiqua", Palatino, serif;
+    --font-sans: "Liberation Sans", "DejaVu Sans", Tahoma, Verdana, sans-serif;
+    --font-mono: "Liberation Mono", "DejaVu Sans Mono", "Courier New", monospace;
+  }
+  body.dark {
+    --bg: #161412;
+    --paper: #1d1a17;
+    --sidebar: #141210;
+    --ink: #eae2d3;
+    --muted: #a09587;
+    --border: #4a4137;
+    --border-soft: #332d26;
+    --accent: #c85e2b;
+    --accent-bg: #29211b;
+    --header-bg: #141210;
+    --infobox-bg: #221e1a;
+    --infobox-head: #2c2620;
+    --infobox-head-fg: #f3ead9;
+    --gold: #c7a25a;
+    --gold-bg: #2a2419;
+    --purple: #5f9598;
+    --purple-bg: #1c2627;
+    --danger: #d46a59;
+    --danger-bg: #2d1c1a;
+    --good: #7ca882;
+    --good-bg: #1a261d;
+    --table-stripe: #221e1a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    font-size: 14.5px;
+  }
+  .wiki-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--header-bg);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+  }
+  .brand-globe {
+    width: 34px;
+    height: 34px;
+    background: var(--infobox-head);
+    border: 1px solid var(--border);
+    display: grid;
+    place-items: center;
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--infobox-head-fg);
+  }
+  .brand-title {
+    font-family: var(--font-serif);
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+  }
+  .brand-sub {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .top-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    max-width: 580px;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+  }
+  #globalSearch {
+    flex: 1;
+    min-width: 190px;
+    padding: 7px 10px;
+    border: 1px solid var(--border);
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 13.5px;
+  }
+  #globalSearch:focus {
+    outline: 1px solid var(--accent);
+    border-color: var(--accent);
+  }
+  .theme-btn, .home-link {
+    padding: 7px 11px;
+    border: 1px solid var(--border);
+    background: var(--paper);
+    color: var(--ink);
+    cursor: pointer;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .theme-btn:hover, .home-link:hover {
+    background: var(--accent-bg);
+    border-color: var(--accent);
+  }
+
+  .wiki-shell {
+    max-width: 1380px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 245px minmax(0, 1fr);
+    min-height: calc(100vh - 58px);
+    border-left: 1px solid var(--border-soft);
+    border-right: 1px solid var(--border-soft);
+  }
+  @media (max-width: 920px) {
+    .wiki-shell { grid-template-columns: 1fr; border: none; }
+    .wiki-sidebar { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--border); }
+  }
+  .wiki-sidebar {
+    background: var(--sidebar);
+    border-right: 1px solid var(--border);
+    padding: 14px 12px;
+    position: sticky;
+    top: 56px;
+    height: calc(100vh - 56px);
+    overflow-y: auto;
+  }
+  .sidebar-heading {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.9px;
+    color: var(--muted);
+    margin: 10px 4px 6px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--border-soft);
+  }
+  .nav-tab {
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: 1px solid transparent;
+    padding: 7px 9px;
+    margin-bottom: 2px;
+    color: var(--ink);
+    cursor: pointer;
+    font-family: var(--font-sans);
+    font-size: 13.5px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .nav-tab:hover { background: var(--accent-bg); }
+  .nav-tab.active {
+    background: var(--paper);
+    border-color: var(--border);
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .nav-count {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .wiki-main {
+    background: var(--paper);
+    padding: 26px 34px 56px;
+  }
+  @media (max-width: 680px) {
+    .wiki-main { padding: 16px; }
+  }
+  .article-header {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+    margin-bottom: 16px;
+  }
+  .article-title {
+    font-family: var(--font-serif);
+    font-size: 28px;
+    font-weight: 700;
+    margin: 0;
+  }
+  .article-tagline {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted);
+    margin: 5px 0 0;
+  }
+  .top-tabbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid var(--border-soft);
+    padding-bottom: 10px;
+  }
+  .top-tabbar button {
+    border: 1px solid var(--border-soft);
+    background: var(--sidebar);
+    color: var(--ink);
+    padding: 5px 10px;
+    font-family: var(--font-sans);
+    font-size: 12.5px;
+    cursor: pointer;
+  }
+  .top-tabbar button.active {
+    background: var(--accent);
+    color: #f7efe0;
+    border-color: var(--accent);
+    font-weight: 700;
+  }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  h2 {
+    font-family: var(--font-serif);
+    font-size: 21px;
+    font-weight: 700;
+    border-bottom: 1px solid var(--border-soft);
+    padding-bottom: 4px;
+    margin: 26px 0 12px;
+  }
+  h3 { font-family: var(--font-serif); font-size: 17px; margin: 14px 0 8px; }
+  h4 { font-size: 14.5px; margin: 12px 0 6px; }
+  h5 { font-size: 14px; margin: 6px 0 4px; }
+
+  .infobox {
+    float: right;
+    width: 310px;
+    max-width: 100%;
+    margin: 0 0 18px 24px;
+    background: var(--infobox-bg);
+    border: 1px solid var(--border);
+    font-size: 13px;
+  }
+  @media (max-width: 780px) {
+    .infobox { float: none; width: 100%; margin: 0 0 18px 0; }
+  }
+  .infobox-title {
+    background: var(--infobox-head);
+    color: var(--infobox-head-fg);
+    font-family: var(--font-serif);
+    font-size: 16px;
+    font-weight: 700;
+    text-align: center;
+    padding: 9px 10px;
+  }
+  .infobox-sub {
+    background: var(--sidebar);
+    text-align: center;
+    padding: 5px 8px;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border-soft);
+  }
+  .infobox table { width: 100%; border-collapse: collapse; }
+  .infobox th, .infobox td {
+    padding: 6px 9px;
+    border-bottom: 1px solid var(--border-soft);
+    vertical-align: top;
+    text-align: left;
+  }
+  .infobox th { width: 42%; color: var(--muted); font-weight: 600; }
+
+  /* Two-column max editorial blocks (no 3-column card rows, no shadows, no side stripes) */
+  .card-grid,
+  .card-grid.three-col,
+  .two-col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin: 12px 0 20px;
+  }
+  @media (max-width: 760px) {
+    .card-grid, .card-grid.three-col, .two-col { grid-template-columns: 1fr; }
+  }
+  .wiki-card, .mini-card {
+    background: var(--infobox-bg);
+    border: 1px solid var(--border-soft);
+    padding: 14px 16px;
+  }
+  .boss-card { border-color: var(--danger); }
+  .friendly-card { border-color: var(--good); }
+  .mystic-card { border-color: var(--purple); }
+  .stat-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 8px 0;
+  }
+  .stat-chip {
+    background: var(--paper);
+    border: 1px solid var(--border-soft);
+    padding: 2px 7px;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+  .tag {
+    display: inline-block;
+    padding: 2px 7px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    background: var(--accent-bg);
+    border: 1px solid var(--border-soft);
+    color: var(--accent);
+  }
+  .tag-danger { background: var(--danger-bg); color: var(--danger); border-color: var(--danger); }
+  .tag-good { background: var(--good-bg); color: var(--good); border-color: var(--good); }
+  .tag-gold { background: var(--gold-bg); color: var(--gold); border-color: var(--gold); }
+  .tag-purple { background: var(--purple-bg); color: var(--purple); border-color: var(--purple); }
+
+  .table-wrap { overflow-x: auto; margin: 10px 0 18px; }
+  .wiki-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    background: var(--paper);
+  }
+  .wiki-table.compact { font-size: 12.5px; }
+  .wiki-table th {
+    background: var(--sidebar);
+    border: 1px solid var(--border-soft);
+    padding: 7px 10px;
+    text-align: left;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .wiki-table td {
+    border: 1px solid var(--border-soft);
+    padding: 6px 10px;
+    vertical-align: top;
+  }
+  .wiki-table tbody tr:nth-child(even) { background: var(--table-stripe); }
+  .num { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .muted { color: var(--muted); }
+  .small { font-size: 12.5px; }
+  .callout {
+    background: var(--accent-bg);
+    border: 1px solid var(--border);
+    padding: 11px 14px;
+    margin: 12px 0;
+  }
+  .callout-warn { background: var(--danger-bg); border-color: var(--danger); }
+  .callout-gold { background: var(--gold-bg); border-color: var(--gold); }
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 10px 0 12px;
+  }
+  .pill-btn {
+    padding: 5px 10px;
+    border: 1px solid var(--border-soft);
+    background: var(--sidebar);
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .pill-btn.active {
+    background: var(--accent);
+    color: #f7efe0;
+    border-color: var(--accent);
+    font-weight: 700;
+  }
+  kbd {
+    display: inline-block;
+    padding: 1px 6px;
+    font-size: 12px;
+    font-family: var(--font-mono);
+    background: var(--sidebar);
+    border: 1px solid var(--border);
+  }
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+    background: var(--sidebar);
+    padding: 1px 4px;
+  }
+  ul { margin: 6px 0 10px 18px; padding: 0; }
+  li { margin-bottom: 4px; }
+  .clearfix::after { content: ""; display: table; clear: both; }
+
+  #searchResultsPanel {
+    display: none;
+    background: var(--gold-bg);
+    border: 1px solid var(--gold);
+    padding: 12px 16px;
+    margin-bottom: 18px;
+  }
+  .search-hit {
+    display: inline-block;
+    margin: 4px 6px 4px 0;
+    padding: 4px 10px;
+    background: var(--paper);
+    border: 1px solid var(--border);
+    color: var(--accent);
+    cursor: pointer;
+    font-family: var(--font-mono);
+    font-size: 12px;
+  }
+  .search-hit:hover { background: var(--accent-bg); }
+  .hidden-by-filter { display: none !important; }
+  footer {
+    margin-top: 36px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-soft);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted);
+  }
+</style>
+  <meta name="robots" content="noindex, nofollow" />
+  <script src="./gate_static.js"></script>
+</head>
+<body class="dark">
+
+<header class="wiki-topbar">
+  <div class="brand">
+    <div class="brand-globe">LA</div>
+    <div>
+      <div class="brand-title">Legacy of the Ancients Wiki</div>
+      <div class="brand-sub">Официальная энциклопедия игры • Версия v1.0 (Rust + Bevy 0.15)</div>
+    </div>
+  </div>
+  <div class="top-controls">
+    <input id="globalSearch" type="search" placeholder="Поиск по вики: волк, босс, меч, деревня, рецепт..." autocomplete="off">
+    <a class="home-link" href="./index.html">На сайт</a>
+    <button class="theme-btn" id="themeToggle" title="Переключить тему">Пергамент</button>
+  </div>
+</header>
+
+<div class="wiki-shell">
+  <aside class="wiki-sidebar">
+    <div class="sidebar-heading">Разделы энциклопедии</div>
+    <button class="nav-tab active" data-tab="hero"><span>Обзор и Герой</span><span class="nav-count">Основы</span></button>
+    <button class="nav-tab" data-tab="mobs"><span>Мобы и Фауна</span><span class="nav-count">13</span></button>
+    <button class="nav-tab" data-tab="bosses"><span>Боссы</span><span class="nav-count">4</span></button>
+    <button class="nav-tab" data-tab="structures"><span>Структуры и Деревни</span><span class="nav-count">11</span></button>
+    <button class="nav-tab" data-tab="biomes"><span>Биомы и События</span><span class="nav-count">6</span></button>
+    <button class="nav-tab" data-tab="gear"><span>Оружие, Броня, Амулеты</span><span class="nav-count">24</span></button>
+    <button class="nav-tab" data-tab="items"><span>Все предметы</span><span class="nav-count">85</span></button>
+    <button class="nav-tab" data-tab="craft"><span>Крафт и Станции</span><span class="nav-count">57</span></button>
+    <button class="nav-tab" data-tab="buildings"><span>Постройки базы</span><span class="nav-count">16</span></button>
+    <button class="nav-tab" data-tab="skills"><span>Навыки, Магия и Квесты</span><span class="nav-count">52+10</span></button>
+
+    <div class="sidebar-heading">Статистика v0.8.2</div>
+    <div style="padding:4px 8px;font-size:12px;color:var(--muted);">
+      <div>• Предметов: <strong>85</strong></div>
+      <div>• Рецептов крафта: <strong>57</strong></div>
+      <div>• Построек базы: <strong>14 + костёр/факел</strong></div>
+      <div>• Мировых боссов: <strong>3 + Страж Леса</strong></div>
+      <div>• Деревень: <strong>3 (9 жилых домов)</strong></div>
+      <div>• Навыков: <strong>52 (2 ветки + 6 Тир 2)</strong></div>
+      <div>• Заданий [J]: <strong>10</strong></div>
+    </div>
+  </aside>
+
+  <main class="wiki-main">
+    <div class="article-header">
+      <div>
+        <h1 class="article-title" id="articleTitle">Legacy of the Ancients v1.0: Обзор и Герой</h1>
+        <div class="article-tagline">Материал из энциклопедии Legacy of the Ancients (обновлено для версии v1.0)</div>
+      </div>
+    </div>
+
+    <div class="top-tabbar" id="topTabbar">
+      <button class="active" data-tab="hero">Обзор и Герой</button>
+      <button data-tab="mobs">Мобы</button>
+      <button data-tab="bosses">Боссы</button>
+      <button data-tab="structures">Структуры</button>
+      <button data-tab="biomes">Биомы</button>
+      <button data-tab="gear">Снаряжение</button>
+      <button data-tab="items">Предметы (85)</button>
+      <button data-tab="craft">Крафт (57)</button>
+      <button data-tab="buildings">Постройки</button>
+      <button data-tab="skills">Навыки и Квесты</button>
+    </div>
+
+    <div id="searchResultsPanel">
+      <strong>Результаты поиска:</strong> <span id="searchSummary" class="muted"></span>
+      <div id="searchHits" style="margin-top:6px;"></div>
+    </div>
+
+    <!-- ==================== TAB 1: HERO & OVERVIEW ==================== -->
+    <section class="tab-panel active" id="tab-hero" data-title="KIwagame: Aether & Ash: Обзор и Герой">
+      <div class="clearfix">
+        <aside class="infobox">
+          <div class="infobox-title">Legacy of the Ancients</div>
+          <div class="infobox-sub">3D Survival RPG от первого лица</div>
+          <table>
+            <tr><th>Версия</th><td>1.0 (Full Release)</td></tr>
+            <tr><th>Движок</th><td>Rust + Bevy 0.15.3</td></tr>
+            <tr><th>Стиль графики</th><td>Авторский рисованный пергаментный 3D-стиль с чернильной штриховкой</td></tr>
+            <tr><th>Размер мира</th><td>3000 × 3000 м (процедурный сид)</td></tr>
+            <tr><th>Режимы</th><td>Обычный (возрождение) / Хардкор (удаление сейва при смерти)</td></tr>
+            <tr><th>Пути развития</th><td>Магия (Эфир) • Технологии (Пар и Тесла)</td></tr>
+            <tr><th>Цикл суток</th><td>День → Вечер → Ночь (+ Кровавая луна каждые 5 дней)</td></tr>
+            <tr><th>Сезоны</th><td>Весна • Лето • Осень • Зима</td></tr>
+          </table>
+        </aside>
+
+        <p><strong>Legacy of the Ancients</strong>: это самостоятельная трёхмерная ролевая игра на выживание от первого лица в авторском мрачном рисованном мире. Игрок пробуждается на стартовой поляне и исследует процедурный мир с шестью биомами, живыми деревнями, данжами, заброшенными монументами, сезонными перепадами температур и гигантскими мировыми боссами.</p>
+        <p>Ключевая особенность мира: противостояние двух путей развития, открываемых в <strong>Древнем Храме</strong>: <strong>Магии (Эфир)</strong> и <strong>Технологий (Пар и Тесла)</strong>. Развитие веток даёт заклинания, уникальное оружие, экзоброню и меняет облик самого климата.</p>
+      </div>
+
+      <h2>Герой: показатели выживания</h2>
+      <div class="card-grid">
+        <div class="wiki-card searchable-card">
+          <h3>Здоровье (HP)</h3>
+          <div class="stat-strip"><span class="stat-chip">База: 100 HP</span><span class="stat-chip">Навыки/амулеты: до 300+ HP</span></div>
+          <p>Снижается от атак врагов, падения с высоты, голода (<code>-1.2 HP/с</code>), обморожения (<code>-2.8 HP/с</code>), теплового удара (<code>-2.5 HP/с</code>), сырого мяса и ночных Кошмаров (до <code>-26 HP/с</code>). Восстанавливается едой, зельями, отдыхом/сном на кровати, уютом у огня и пассивной регенерацией.</p>
+        </div>
+        <div class="wiki-card searchable-card">
+          <h3>Сытость (Голод)</h3>
+          <div class="stat-strip"><span class="stat-chip">База: 100</span><span class="stat-chip">Расход: -0.08/с</span></div>
+          <p>Медленно расходуется со временем (быстрее при перегреве, медленнее с навыками). При сытости &gt; 30 работает естественная регенерация здоровья. При падении до ≤ 1 игрок начинает терять здоровье от голода.</p>
+        </div>
+        <div class="wiki-card searchable-card">
+          <h3>Выносливость и Кувырок</h3>
+          <div class="stat-strip"><span class="stat-chip">База: 100</span><span class="stat-chip">Кувырок [Ctrl]: i-frames</span></div>
+          <p>Тратится на спринт (<kbd>Shift</kbd>) и уклонение кувырком (<kbd>Ctrl</kbd>). Во время кувырка герой получает кадры неуязвимости (i-frames), полностью уходя от атак волков, пауков и боссов, а скорость рывка в 1.5 раза выше обычного шага.</p>
+        </div>
+        <div class="wiki-card searchable-card">
+          <h3>Температура тела</h3>
+          <div class="stat-strip"><span class="stat-chip">Норма: 36.6°C</span><span class="stat-chip">Вода охлаждает быстрее</span></div>
+          <p>Зависит от сезона, времени суток, воды, брони, навыков, Термокамня в инвентаре и близости к костру/крыше (крыша и дома деревень дают <strong>+5°C</strong>). Даёт баффы и дебаффы (см. таблицу ниже).</p>
+        </div>
+        <div class="wiki-card searchable-card">
+          <h3>Мана / Концентрация</h3>
+          <div class="stat-strip"><span class="stat-chip">Макс: 100</span><span class="stat-chip">Базовый реген: +1/с</span></div>
+          <p>Открывается после выбора пути в Древнем Храме. Тратится на заклинания (<kbd>R</kbd>/<kbd>F</kbd>/<kbd>G</kbd>/<kbd>V</kbd>) и на 10-секундную концентрацию (удержание <kbd>ЛКМ</kbd>+<kbd>ПКМ</kbd> при 100/100 ресурса) для создания <strong>Кристалла маны</strong> или <strong>Чертежа прототипа</strong>.</p>
+        </div>
+        <div class="wiki-card searchable-card">
+          <h3>Смерть и Причины гибели</h3>
+          <div class="stat-strip"><span class="stat-chip">Обычный: баннер 5.5 с + респаун</span><span class="stat-chip">Хардкор: удаление мира</span></div>
+          <p>При гибели игра точно определяет и выводит <strong>Причину смерти</strong> (конкретный моб/босс, Падение с высоты, Голод, Обморожение, Тепловой удар, Фантомные теневые кошмары или Отравление сырым мясом). В обычном режиме герой возрождается у <strong>Пентаграммы воскрешения</strong> (если построена) или в центре мира.</p>
+        </div>
+      </div>
+
+      <h2>Температурные статусы (баффы и дебаффы)</h2>
+      <div class="table-wrap">
+        <table class="wiki-table">
+          <thead><tr><th>Статус</th><th>Условие</th><th>Влияние на HP</th><th>Влияние на скорость / выносливость / голод</th></tr></thead>
+          <tbody>
+            <tr class="searchable-row"><td><span class="tag tag-danger">Обморожение</span></td><td>&lt; 34.2°C</td><td>-2.8 HP/с</td><td>Замедление движения, синий иней по краям экрана</td></tr>
+            <tr class="searchable-row"><td><span class="tag">Зябко</span></td><td>34.2°C – 35.6°C</td><td>0</td><td>Лёгкое замедление и предупреждение об охлаждении</td></tr>
+            <tr class="searchable-row"><td><span class="tag tag-good">Комфорт</span></td><td>35.6°C – 37.8°C (без огня)</td><td>+1.2 HP/с</td><td>Нормальная скорость и регенерация</td></tr>
+            <tr class="searchable-row"><td><span class="tag tag-gold">Уютное тепло</span></td><td>35.6°C – 38.0°C рядом с огнём/крышей</td><td>+2.5 HP/с</td><td>Ускоренная регенерация выносливости (×1.5+)</td></tr>
+            <tr class="searchable-row"><td><span class="tag tag-gold">Перегрев</span></td><td>38.0°C – 39.6°C</td><td>0</td><td>Ускоренный расход голода (&gt;×1.4), тёплая дымка</td></tr>
+            <tr class="searchable-row"><td><span class="tag tag-danger">Тепловой удар</span></td><td>&gt; 39.6°C</td><td>-2.5 HP/с</td><td>Сильный расход голода, жаркий оверлей на экране</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Полное управление</h2>
+      <div class="table-wrap">
+        <table class="wiki-table compact">
+          <thead><tr><th>Клавиша</th><th>Действие</th></tr></thead>
+          <tbody>
+            <tr class="searchable-row"><td><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></td><td>Передвижение</td></tr>
+            <tr class="searchable-row"><td><kbd>Shift</kbd> / <kbd>Space</kbd> / <kbd>Ctrl</kbd></td><td>Спринт / Прыжок и плавание / Кувырок с неуязвимостью (i-frames)</td></tr>
+            <tr class="searchable-row"><td><kbd>ЛКМ</kbd></td><td>Атака оружием (криты + вылетающие цифры урона), сбор ресурсов, подбор предметов с земли, рыбалка, открытие сундуков/дверей/торговли, еда и зелья, призыв Духа-Спутника</td></tr>
+            <tr class="searchable-row"><td><kbd>ПКМ</kbd> (нажать / <strong>зажать</strong>)</td><td><strong>Зажатие ПКМ</strong> с Киркой/Паровым молотом: непрерывная добыча камня, руды, кристаллов и метеоритов! Нажатие ПКМ: рубка деревьев, строительство, разбор построек, посадка, сон, двери/кровати/сундуки в домах</td></tr>
+            <tr class="searchable-row"><td><kbd>ЛКМ</kbd> + <kbd>ПКМ</kbd> (10 сек.)</td><td>Концентрация при 100/100 Маны или Концентрации → Кристалл маны / Чертёж прототипа</td></tr>
+            <tr class="searchable-row"><td><kbd>E</kbd></td><td>Инвентарь, силуэт персонажа (броня + 2 амулета) и крафт. Внутри меню: <kbd>ЛКМ</kbd> перенос/перетаскивание/обмен/стак, <kbd>ПКМ</kbd> съесть/надеть, <kbd>1–0</kbd> быстрый обмен с хотбаром</td></tr>
+            <tr class="searchable-row"><td><kbd>Q</kbd> / <kbd>Shift+Q</kbd></td><td>Выбросить 1 предмет / весь стак на землю (можно закидывать дрова, траву и жёлуди в Кострище!)</td></tr>
+            <tr class="searchable-row"><td><kbd>Tab</kbd></td><td>Дерево навыков Магии и Технологий</td></tr>
+            <tr class="searchable-row"><td><kbd>M</kbd> / <kbd>J</kbd></td><td>Пергаментная Карта Мира (с телепортами/метками) / Дневник Приключений (10 заданий)</td></tr>
+            <tr class="searchable-row"><td><kbd>R</kbd> / <kbd>F</kbd> / <kbd>G</kbd> / <kbd>V</kbd></td><td>Активный дар (Вспышка Света / Паровой Форсаж) • Огненный шар • Морозная Нова • Эфирный скачок / Рывок</td></tr>
+            <tr class="searchable-row"><td><kbd>F1</kbd> / <kbd>Esc</kbd></td><td>Креативное меню разработчика (все 85 предметов, события, фильтр) / Пауза и настройки</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: MOBS & FAUNA ==================== -->
+    <section class="tab-panel" id="tab-mobs" data-title="Мобы, враги и дикая фауна">
+      <p>Мир населён мирными животными, ночными кошмарами, хищниками, обитателями экзотических биомов и верным Духом-Спутником. После победы над любым мобом его добыча <strong>физически выпадает на землю</strong> (подбирается при подходе или по <kbd>ЛКМ</kbd>).</p>
+
+      <h2>Враждебные мобы и ночные ужасы</h2>
+      <div class="card-grid">
+        <div class="wiki-card boss-card searchable-card">
+          <span class="tag tag-danger">Враждебный • Лес / Данжи</span>
+          <h3>Сумеречный волк</h3>
+          <div class="stat-strip"><span class="stat-chip">HP: 70</span><span class="stat-chip">Урон: 14</span><span class="stat-chip">Агро: 17.5м днём / 26.5м ночью</span></div>
+          <p>Стайный хищник (9 на старте мира + охрана данжей). Ночью становится агрессивнее и чует героя дальше. При атаке делает рывок с телеграфированием: можно увернуться кувырком (<kbd>Ctrl</kbd>).</p>
+          <p><strong>Добыча:</strong>Кожа ×2–3, Сырое мясо ×1–2, Волчий клык ×1.</p>
+        </div>
+
+        <div class="wiki-card boss-card searchable-card">
+          <span class="tag tag-danger">Враждебный • Лес / Данжи</span>
+          <h3>Пепельный паук</h3>
+          <div class="stat-strip"><span class="stat-chip">HP: 45</span><span class="stat-chip">Урон: 10</span><span class="stat-chip">До 2 на кокон</span></div>
+          <p>Быстрый хищник, выходящий из паучьих коконов. Слабее волка в одиночку, но опасен в группе. Основной источник паучьего шёлка для брони, амулетов, удочки и спальника.</p>
+          <p><strong>Добыча:</strong>Паучий шёлк ×1–2, Сырое мясо ×1.</p>
+        </div>
+
+        <div class="wiki-card boss-card searchable-card">
+          <span class="tag tag-danger">Логово • 8 в мире</span>
+          <h3>Кокон пепельных пауков</h3>
+          <div class="stat-strip"><span class="stat-chip">HP: 85</span><span class="stat-chip">Спавнит: до 2 пауков</span></div>
+          <p>Мрачный фиолетово-тёмный кокон в лесных чащах. Периодически порождает Пепельных пауков, пока не будет уничтожен. Разрушение логова приносит много шёлка.</p>
+          <p><strong>Добыча:</strong>Паучий шёлк ×3–5, Сырое мясо ×2.</p>
+        </div>
+
+        <div class="wiki-card mystic-card searchable-card">
+          <span class="tag tag-purple">БЕССМЕРТЕН • Только ночью в темноте</span>
+          <h3>Фантомный теневой кошмар</h3>
+          <div class="stat-strip"><span class="stat-chip">HP: ∞ (Бессмертен)</span><span class="stat-chip">Лимит: 2–3 шт.</span><span class="stat-chip">Высасывание: 13 HP/с (макс 26)</span><span class="stat-chip">Холод: -0.85°C/с</span></div>
+          <p>Ужасающие фантомы в духе дементоров, бродящие ночью. <strong>Нападают только когда игрок находится в темноте!</strong>Подлетают на 4.6м, высасывают душу, резко охлаждают тело и сопровождаются зловещим гулом. Убить нельзя: спастись можно только зайдя в свет: <strong>Факел (5м)</strong>, <strong>Кострище (2–10м)</strong>, <strong>Фонарь (6.5м)</strong>, <strong>Дух-Спутник (6.5м)</strong>, <strong>Деревня (19м)</strong>, <strong>Фонарный столб (9м)</strong> или <strong>[R] Вспышка света</strong>.</p>
+        </div>
+
+        <div class="wiki-card boss-card searchable-card">
+          <span class="tag tag-purple">Биом: Кристальные шпили</span>
+          <h3>Кристальный голем</h3>
+          <div class="stat-strip"><span class="stat-chip">HP: 130</span><span class="stat-chip">Урон: 18</span><span class="stat-chip">Скорость: 3.6 м/с</span></div>
+          <p>Тяжёлый каменный страж Кристальных шпилей. Медлителен, но наносит мощные удары и богат редкими ресурсами.</p>
+          <p><strong>Добыча:</strong>Осколок эфира ×2–3, Железная руда ×1–2, Морозное ядро ×1.</p>
+        </div>
+
+        <div class="wiki-card boss-card searchable-card">
+          <span class="tag tag-good">Биом: Пепельное болото</span>
+          <h3>Болотный слизень</h3>
+          <div class="stat-strip"><span class="stat-chip">HP: 60</span><span class="stat-chip">Урон: 12</span><span class="stat-chip">Скорость: 4.4 м/с</span></div>
+          <p>Прыгающий токсичный обитатель Пепельного болота. Незаменим для добычи Ядовитых желёз (нужны для Ядовитого кинжала) и Светящихся грибов.</p>
+          <p><strong>Добыча:</strong>Светящийся гриб ×1–2, Ядовитая железа ×1–2, Паучий шёлк ×1.</p>
+        </div>
+
+        <div class="wiki-card boss-card searchable-card">
+          <span class="tag tag-danger">Биом: Багровые пустоши</span>
+          <h3>Багровый вепрь</h3>
+          <div class="stat-strip"><span class="stat-chip">HP: 95</span><span class="stat-chip">Урон: 16</span><span class="stat-chip">Скорость: 5.6 м/с</span></div>
+          <p>Быстрый и яростный зверь Багровых пустошей. Превосходный источник мяса и кожи в поздней игре.</p>
+          <p><strong>Добыча:</strong>Сырое мясо ×2–3, Кожа ×2–3, Волчий клык ×1.</p>
+        </div>
+      </div>
+
+      <h2>Мирная фауна и Союзники</h2>
+      <div class="card-grid">
+        <div class="wiki-card friendly-card searchable-card">
+          <span class="tag tag-good">Мирный • Поляна и луга</span>
+          <h3>Взрослая корова / Телёнок</h3>
+          <div class="stat-strip"><span class="stat-chip">Корова: 100 HP</span><span class="stat-chip">Телёнок: 50 HP</span></div>
+          <p>Пасутся стадами на лугах и стартовой поляне. Убегают при ударе. Дают <strong>Туши</strong>, которые жарятся на кострище сразу в несколько порций Жареного мяса!</p>
+          <p><strong>Добыча:</strong>Взрослая: Кожа ×2–3 + Большая туша (=4 Жареного мяса). Телёнок: Кожа ×1 + Малая туша (=2 Жареного мяса).</p>
+        </div>
+
+        <div class="wiki-card friendly-card searchable-card">
+          <span class="tag tag-good">Мирный • 12 в мире</span>
+          <h3>Лесной заяц</h3>
+          <div class="stat-strip"><span class="stat-chip">HP: 15</span><span class="stat-chip">Прыгает и убегает</span></div>
+          <p>Лёгкая добыча на раннем этапе выживания. Падает с одного удара любым оружием или топором.</p>
+          <p><strong>Добыча:</strong>Сырое мясо ×1, Кожа ×1.</p>
+        </div>
+
+        <div class="wiki-card friendly-card searchable-card">
+          <span class="tag tag-good">Мирный • Лесные стада</span>
+          <h3>Лесной олень</h3>
+          <div class="stat-strip"><span class="stat-chip">HP: 45</span><span class="stat-chip">Пугливый</span></div>
+          <p>Стадные рогатые олени, оживляющие леса. Убегают при приближении и ударе.</p>
+          <p><strong>Добыча:</strong>Кожа ×2, Сырое мясо ×2.</p>
+        </div>
+
+        <div class="wiki-card friendly-card searchable-card">
+          <span class="tag">Атмосферная фауна</span>
+          <h3>Небесные птицы</h3>
+          <div class="stat-strip"><span class="stat-chip">Стайный полёт в небе</span></div>
+          <p>Парят кругами высоко над лесами и деревнями, создавая живую атмосферу мира.</p>
+        </div>
+
+        <div class="wiki-card mystic-card searchable-card">
+          <span class="tag tag-purple">Союзник • Призыв: Талисман Духа</span>
+          <h3>Дух-Спутник (Wisp)</h3>
+          <div class="stat-strip"><span class="stat-chip">Свет: 6.5м</span><span class="stat-chip">Авто-атака: 22 ур.</span><span class="stat-chip">Дальность: 15.5м</span></div>
+          <p>Верный парящий дух с крылышками, вызываемый по <kbd>ЛКМ</kbd> с <strong>Талисманом Духа</strong> (сохраняется в сейве!). Всегда летит рядом с плечом героя, создаёт личный защитный круг света от Кошмаров и сам обстреливает враждебных мобов и боссов дух-молниями.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: BOSSES ==================== -->
+    <section class="tab-panel" id="tab-bosses" data-title="Боссы и мини-боссы">
+      <p>В мире обитают <strong>3 Мировых Босса</strong> (по одному в каждом экзотическом биоме, отмечены на карте <kbd>M</kbd>) и лесной мини-босс <strong>Страж Леса</strong>. Победа над Мировым Боссом приносит <strong>+2 Очка навыков (SP)</strong>, уникальные ядра и прогресс в заданиях Дневника <kbd>J</kbd>. В ночь <strong>Кровавой Луны</strong> боссы дополнительно роняют <strong>+5 Золотых монет</strong>!</p>
+
+      <div class="card-grid">
+        <div class="wiki-card boss-card searchable-card">
+          <span class="tag tag-gold">Мини-босс • Тёмный лес</span>
+          <h3>Страж Леса (Treeguard)</h3>
+          <div class="stat-strip"><span class="stat-chip">HP: 220</span><span class="stat-chip">Урон: 24</span><span class="stat-chip">Награда: +1 SP</span></div>
+          <p>Древний оживший дуб с пылающим ядром в груди. 2 стража бродят по миру изначально, а ещё он может <strong>пробудиться с шансом 25%</strong> при рубке деревьев (максимум 4 активных). Наносит сокрушительные удары с замахом.</p>
+          <p><strong>Добыча:</strong>Дубовое бревно ×6, Жёлудь ×3, <strong>Огненное ядро ×2</strong> (супер-топливо 180с и ресурс для Пентаграммы и Электростанции).</p>
+        </div>
+
+        <div class="wiki-card boss-card searchable-card">
+          <span class="tag tag-purple">Мировой Босс #1 • Кристальные шпили</span>
+          <h3>КОРОЛЬ МОРОЗА</h3>
+          <div class="stat-strip"><span class="stat-chip">HP: 480</span><span class="stat-chip">Урон: 30</span><span class="stat-chip">Награда: +2 SP</span></div>
+          <p>Владыка вечной стужи в Кристальных шпилях. Помимо мощных ударов ближнего боя выпускает ледяные ударные волны, резко охлаждающие температуру тела героя. Перед боем берите тёплую броню (Волчий плащ / Эфирная броня) и Горячий отвар!</p>
+          <p><strong>Добыча:</strong> <strong>Морозное ядро ×3</strong>, Осколок эфира ×4, Железная руда ×4, Золотая монета ×4.</p>
+        </div>
+
+        <div class="wiki-card boss-card searchable-card">
+          <span class="tag tag-danger">Мировой Босс #2 • Багровые пустоши</span>
+          <h3>АВТОМАТОН ПЕПЛА</h3>
+          <div class="stat-strip"><span class="stat-chip">HP: 560</span><span class="stat-chip">Урон: 34</span><span class="stat-chip">Награда: +2 SP</span></div>
+          <p>Гигантская древняя паровая машина войны в Багровых пустошах. Обладает огромным запасом прочности, бьёт по площади перегретым паром и огнём. Ключевой источник <strong>Паровых ядер</strong> для Титановой экзоброни, Тесла-башни и Тесла-винтовки.</p>
+          <p><strong>Добыча:</strong> <strong>Паровое ядро ×3</strong>, Железная руда ×6, Огненное ядро ×2, Золотая монета ×5.</p>
+        </div>
+
+        <div class="wiki-card boss-card searchable-card">
+          <span class="tag tag-purple">Мировой Босс #3 • Пепельное болото</span>
+          <h3>МАТРИАРХ БЕЗДНЫ</h3>
+          <div class="stat-strip"><span class="stat-chip">HP: 620</span><span class="stat-chip">Урон: 36</span><span class="stat-chip">Награда: +2 SP</span></div>
+          <p>Сильнейший босс игры, правящий в глубинах Пепельного болота. Огромная паучья королева Бездны, бьющая тёмными импульсами и наносящая высочайший урон. Единственный источник <strong>Сердца Тени</strong>, необходимого для создания <strong>Короны Бездны</strong> и <strong>Посоха Бури</strong>.</p>
+          <p><strong>Добыча:</strong> <strong>Сердце Тени ×1</strong>, Золотая монета ×6, Паучий шёлк ×5, Осколок эфира ×4.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: STRUCTURES & VILLAGES ==================== -->
+    <section class="tab-panel" id="tab-structures" data-title="Структуры мира, Деревни и Торговцы">
+      <p>Все ключевые структуры генерируются на сухой земле и автоматически отмечаются иконками на <strong>Карте Мира</strong> (<kbd>M</kbd>) и <strong>Компасе</strong> вверху экрана.</p>
+
+      <h2>Древний Храм</h2>
+      <div class="wiki-card mystic-card searchable-card">
+        <p>Расположен на выровненном каменном плато неподалёку от стартовой поляны. Внутри находится <strong>Алтарь Выбора</strong> (<kbd>ЛКМ</kbd>). Прикосновение открывает окно выбора судьбы: <strong>Путь Магии</strong> (бесплатный навык «Азы колдовства») или <strong>Путь Технологий</strong> (бесплатный навык «Эврика»), запускает 10-секундную сцену пробуждения и завершает квест «Зов Древнего Храма».</p>
+      </div>
+
+      <h2>Деревни, Жилые дома и Торговцы (3 деревни)</h2>
+      <div class="callout callout-gold">
+        <strong>Жилые дома (v0.8.1+):</strong> в каждой из 3 деревень стоит по 3 <strong>полых жилых дома</strong> (всего 9). Каждый дом имеет крыльцо со ступеньками, дощатый пол, ковёр, стол со свечой, укрытие от холода (<strong>+5°C</strong>) и зону света деревни (<strong>19м</strong>: полная защита от ночных Кошмаров!):
+        <ul>
+          <li><strong>Деревенская дверь</strong> (<kbd>ЛКМ / ПКМ</kbd>): плавно распахивается внутрь на петлях и закрывается.</li>
+          <li><strong>Деревенская кровать</strong> (<kbd>ЛКМ / ПКМ</kbd>): вечером/ночью сон до рассвета (<strong>+60 HP</strong>, согревает до 36.6°C без костра!); днём: отдых (<strong>+20 HP</strong>).</li>
+          <li><strong>Сундук жителя</strong> (<kbd>ЛКМ / ПКМ</kbd>): 16 слотов, заранее наполнен припасами (жареное мясо, рыба, горячий отвар, факелы, верёвки, руда, целебная мазь, золотые монеты) и позволяет хранить свои вещи.</li>
+        </ul>
+      </div>
+
+      <div class="card-grid three-col">
+        <div class="wiki-card searchable-card">
+          <span class="tag tag-gold">Деревня #1</span>
+          <h3>Кузнец (Blacksmith)</h3>
+          <table class="wiki-table compact">
+            <thead><tr><th>Сделка</th><th>Цена</th></tr></thead>
+            <tbody>
+              <tr><td>Железная руда ×3</td><td>2 Золота</td></tr>
+              <tr><td>Каменная стена ×2</td><td>2 Золота</td></tr>
+              <tr><td>Забытый чертёж ×1</td><td>5 Золота</td></tr>
+              <tr><td>Амулет Ветра ×1</td><td>6 Золота</td></tr>
+              <tr><td>Продать Клыки ×2</td><td>→ 3 Золота</td></tr>
+              <tr><td>Продать Кожу ×3</td><td>→ 2 Золота</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="wiki-card searchable-card">
+          <span class="tag tag-purple">Деревня #2</span>
+          <h3>Алхимик (Alchemist)</h3>
+          <table class="wiki-table compact">
+            <thead><tr><th>Сделка</th><th>Цена</th></tr></thead>
+            <tbody>
+              <tr><td>Светящийся гриб ×3</td><td>2 Золота</td></tr>
+              <tr><td>Осколок эфира ×2</td><td>3 Золота</td></tr>
+              <tr><td>Амулет Жизни ×1</td><td>6 Золота</td></tr>
+              <tr><td>Древний свиток ×1</td><td>5 Золота</td></tr>
+              <tr><td>Био-Эликсир ×1</td><td>3 Золота</td></tr>
+              <tr><td>Продать Паучий шёлк ×3</td><td>→ 3 Золота</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="wiki-card searchable-card">
+          <span class="tag tag-good">Деревня #3</span>
+          <h3>Купец (Merchant)</h3>
+          <table class="wiki-table compact">
+            <thead><tr><th>Сделка</th><th>Цена</th></tr></thead>
+            <tbody>
+              <tr><td>Горячий отвар ×2</td><td>2 Золота</td></tr>
+              <tr><td>Охлаждающий тоник ×2</td><td>2 Золота</td></tr>
+              <tr><td>Амулет Мороза ×1</td><td>6 Золота</td></tr>
+              <tr><td>Фонарный столб ×2</td><td>3 Золота</td></tr>
+              <tr><td>Продать Сырое мясо ×3</td><td>→ 2 Золота</td></tr>
+              <tr><td>Продать Ягоды ×5</td><td>→ 1 Золото</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <h2>Данжи (3 шт.) и  Заброшенные монументы (4 шт.)</h2>
+      <div class="two-col">
+        <div class="wiki-card boss-card searchable-card">
+          <h3>Древние Данжи (Руины, 3 в мире)</h3>
+          <p>Каменные руины с колоннами и стенами, охраняемые волками и сильными биомными врагами. В центре стоит <strong>Сундук сокровищ</strong> (<kbd>ЛКМ</kbd>).</p>
+          <p><strong>Награда из сундука (выпадает фонтаном на землю):</strong>Золото ×3–6, Осколок эфира ×2, Железная руда ×2, Древний свиток или Забытый чертёж ×1, а также <strong>уникальный Амулет</strong> (Тир 1: Амулет Жизни • Тир 2: Амулет Мороза • Тир 3: Амулет Ветра).</p>
+        </div>
+        <div class="wiki-card mystic-card searchable-card">
+          <h3>Заброшенные Монументы (4 в мире)</h3>
+          <p>Древние обелиски с парящим светящимся рунным шаром на вершине (фиолетовый: магия, бирюзовый: технологии). Активация по <kbd>ЛКМ</kbd> мгновенно даёт <strong>+1 Очко навыков (SP)</strong> и роняет на землю <strong>Древний свиток</strong> или <strong>Забытый чертёж</strong> (их прочтение по <kbd>ЛКМ</kbd> даёт ещё +1 SP!).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: BIOMES, CLIMATE & EVENTS ==================== -->
+    <section class="tab-panel" id="tab-biomes" data-title="Биомы, Климат, Сезоны и Мировые события">
+      <h2>Биомы мира (6 регионов)</h2>
+      <div class="card-grid">
+        <div class="wiki-card friendly-card searchable-card">
+          <h3>Стартовая поляна (50×50м)</h3>
+          <p>Безопасная сухая поляна в центре карты <code>(0, 0)</code> с мягкой травой, кремнём, ягодными кустами и мирными коровами. Идеальное место для первой базы и кострища.</p>
+        </div>
+        <div class="wiki-card searchable-card">
+          <h3>Тёмный лес</h3>
+          <p>Основная территория мира: дубы, сосны, валуны, высокая трава, ягодные кусты, зайцы, олени, стаи волков, паучьи коконы и Стражи Леса.</p>
+        </div>
+        <div class="wiki-card searchable-card">
+          <h3>Реки и озёра</h3>
+          <p>Извилистые водоёмы с прибрежным тростником (для Бумаги и книг) и <strong>Рыбалкой</strong> (с Удочкой по <kbd>ЛКМ/ПКМ</kbd>). Зимой при температуре ниже 0°C вода <strong>замерзает в лёд</strong>, по которому можно ходить! Холодная вода резко охлаждает тело при плавании.</p>
+        </div>
+        <div class="wiki-card mystic-card searchable-card">
+          <h3>Пепельное болото</h3>
+          <p>Мрачный туманный биом со светящимися грибами, <strong>Болотными слизнями</strong> и логовом сильнейшего мирового босса: <strong>Матриарха Бездны (620 HP)</strong>.</p>
+        </div>
+        <div class="wiki-card mystic-card searchable-card">
+          <h3>Кристальные шпили</h3>
+          <p>Сверкающий морозный биом с залежами <strong>Кристаллов эфира</strong>, железных жил, <strong>Кристальных големов</strong> и ареной <strong>Короля Мороза (480 HP)</strong>.</p>
+        </div>
+        <div class="wiki-card boss-card searchable-card">
+          <h3>Багровые пустоши</h3>
+          <p>Выжженные красные земли с богатыми железными жилами, <strong>Багровыми вепрями</strong> и территорией <strong>Автоматона Пепла (560 HP)</strong>.</p>
+        </div>
+      </div>
+
+      <h2>Сезоны и Погода</h2>
+      <div class="table-wrap">
+        <table class="wiki-table">
+          <thead><tr><th>Сезон</th><th>Базовая температура</th><th>Визуальные и геймплейные особенности</th></tr></thead>
+          <tbody>
+            <tr class="searchable-row"><td><strong>Весна</strong></td><td>~+12°C</td><td>Свежая зелёная листва, умеренный климат, ясная/облачная/ветреная погода.</td></tr>
+            <tr class="searchable-row"><td><strong>Лето</strong></td><td>~+25°C (до +120°C при тех. порче)</td><td>Тёплое золотистое небо; в зной требуется Охлаждающий тоник или навыки терморегуляции.</td></tr>
+            <tr class="searchable-row"><td><strong>Осень</strong></td><td>~+8°C</td><td>Янтарно-багровые кроны деревьев, падающие осенние листья на ветру.</td></tr>
+            <tr class="searchable-row"><td><strong>Зима</strong></td><td>~-20°C (до -90°C при тех. порче)</td><td>Снежный покров и снегопад, <strong>замёрзшие реки и озёра</strong>, высокий риск обморожения без Волчьего плаща, Термокамня или кострища.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Мировые события и Рыбалка</h2>
+      <div class="card-grid three-col">
+        <div class="wiki-card boss-card searchable-card">
+          <h3>Кровавая Луна</h3>
+          <p>Наступает каждую <strong>5-ю ночь</strong> (или через <kbd>F1</kbd>). Небо заливается багровым заревом, враги опаснее, но боссы и охота приносят повышенные награды (+5 Золота с боссов!).</p>
+        </div>
+        <div class="wiki-card mystic-card searchable-card">
+          <h3>Падающие Метеориты</h3>
+          <p>В небе периодически проносится огненный метеорит и падает в мир, оставляя кратер с <strong>Упавшим Метеоритом</strong> (отмечается  на компасе и карте <kbd>M</kbd>). Добывается Киркой/Паровым молотом: <strong>Звёздный осколок ×2, Железо ×3, Осколок эфира ×2, Золото ×2</strong>.</p>
+        </div>
+        <div class="wiki-card friendly-card searchable-card">
+          <h3>Рыбалка (Удочка у воды)</h3>
+          <ul>
+            <li><strong>60%</strong>: Речная рыба ×1 (жарится → +48 сыт., +22 HP)</li>
+            <li><strong>18%</strong>: Золотой карп ×1 (+40 HP, +35 сыт., +2 Золота!)</li>
+            <li><strong>12%</strong>: Затонувший клад: Золото ×2</li>
+            <li><strong>6%</strong>: Осколок эфира ×1</li>
+            <li><strong>4%</strong>: Древний свиток ×1 (+1 SP!)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: WEAPONS, ARMOR & AMULETS ==================== -->
+    <section class="tab-panel" id="tab-gear" data-title="Оружие, Броня и Амулеты">
+      <h2>Оружие и Инструменты</h2>
+      <div class="table-wrap">
+        <table class="wiki-table">
+          <thead><tr><th>Предмет</th><th class="num">Урон</th><th class="num">Замах (с)</th><th class="num">Дальность+</th><th>Особенности</th></tr></thead>
+          <tbody>
+            <tr class="searchable-row"><td><strong>Звёздный клинок</strong></td><td class="num">86</td><td class="num">0.55</td><td class="num">+1.35 м</td><td>Легендарный меч из Звёздных осколков, +25% шанс крита!</td></tr>
+            <tr class="searchable-row"><td><strong>Ледяная секира</strong></td><td class="num">78</td><td class="num">0.78</td><td class="num">+1.20 м</td><td>Замораживает и замедляет врагов при ударе</td></tr>
+            <tr class="searchable-row"><td><strong>Посох Бури</strong></td><td class="num">68</td><td class="num">0.62</td><td class="num">+16.5 м</td><td>Дальнобойная цепная молния до 22м (требует Сердце Тени)</td></tr>
+            <tr class="searchable-row"><td><strong>Клинок Пустоты</strong></td><td class="num">68</td><td class="num">0.72</td><td class="num">+1.35 м</td><td>Вампиризм: лечит героя (+8 HP) при каждом попадании!</td></tr>
+            <tr class="searchable-row"><td><strong>Тесла-винтовка</strong></td><td class="num">65</td><td class="num">0.65</td><td class="num">+22.5 м</td><td>Электрический луч на дистанцию до 28 метров!</td></tr>
+            <tr class="searchable-row"><td><strong>Паровой молот</strong></td><td class="num">62</td><td class="num">0.88</td><td class="num">+0.55 м</td><td>Мощный удар + <strong>×2 скорость</strong> рубки деревьев и добычи руды/камня/метеоритов!</td></tr>
+            <tr class="searchable-row"><td><strong>Железный меч</strong></td><td class="num">54</td><td class="num">0.62</td><td class="num">+0.45 м</td><td>Надёжный клинок среднего этапа (Верстак)</td></tr>
+            <tr class="searchable-row"><td><strong>Клыкастый тесак</strong></td><td class="num">48</td><td class="num">0.68</td><td class="num">+0.45 м</td><td>Из волчьих клыков (Верстак)</td></tr>
+            <tr class="searchable-row"><td><strong>Посох Света</strong></td><td class="num">44</td><td class="num">0.65</td><td class="num">+1.20 м</td><td>Светит, открывает заклинания, лечит +6 HP при ударе</td></tr>
+            <tr class="searchable-row"><td><strong>Ядовитый кинжал</strong></td><td class="num">42</td><td class="num">0.38</td><td class="num">0 м</td><td>Сверхбыстрая скорость атаки (110+ DPS!)</td></tr>
+            <tr class="searchable-row"><td><strong>Копьё</strong></td><td class="num">34</td><td class="num">0.75</td><td class="num">+1.35 м</td><td>Первое боевое оружие с увеличенной дистанцией</td></tr>
+            <tr class="searchable-row"><td><strong>Топор</strong></td><td class="num">25</td><td class="num">1.00</td><td class="num">0 м</td><td>Рубка деревьев</td></tr>
+            <tr class="searchable-row"><td><strong>Кирка</strong></td><td class="num">15</td><td class="num">1.00</td><td class="num">0 м</td><td>Добыча камня, железа, кристаллов и метеоритов (работает по зажатой ПКМ!)</td></tr>
+            <tr class="searchable-row"><td><strong>Лопата</strong></td><td class="num">12</td><td class="num">0.90</td><td class="num">0 м</td><td>Выкапывает кусты с ягодами для пересадки у базы</td></tr>
+            <tr class="searchable-row"><td><strong>Пустые руки</strong></td><td class="num">5</td><td class="num">0.50</td><td class="num">0 м</td><td>Сбор травы, ягод, кремня и базовый удар</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Броня (4 тира: отображается на силуэте в [E])</h2>
+      <div class="table-wrap">
+        <table class="wiki-table">
+          <thead><tr><th>Тир</th><th>Название</th><th>Защита от урона</th><th>Утепление</th><th>Где крафтится</th></tr></thead>
+          <tbody>
+            <tr class="searchable-row"><td class="num">1</td><td><strong>Кожаная броня</strong></td><td>30%</td><td>+4°C</td><td>Вручную [E]</td></tr>
+            <tr class="searchable-row"><td class="num">2</td><td><strong>Волчий плащ</strong></td><td>50%</td><td>+10°C (идеально для зимы)</td><td>Верстак</td></tr>
+            <tr class="searchable-row"><td class="num">3</td><td><strong>Эфирная броня</strong></td><td>68%</td><td>+14°C</td><td>Алтарь Магии (3+ навыка)</td></tr>
+            <tr class="searchable-row"><td class="num">4</td><td><strong>Титановая экзоброня</strong></td><td>82%</td><td>+18°C</td><td>Инженерный Завод (5+ навыков / Экзоскелет)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Амулеты и Короны (2 активных слота в [E])</h2>
+      <div class="card-grid three-col">
+        <div class="wiki-card friendly-card searchable-card"><h4>Амулет Жизни</h4><p>+35 макс. HP и +1.2 HP/с пассивная регенерация. (Зельеварка / Алхимик / Данж #1)</p></div>
+        <div class="wiki-card searchable-card"><h4>Амулет Мороза</h4><p>+12°C защиты от холода и +10% к общей броне. (Зельеварка / Купец / Данж #2)</p></div>
+        <div class="wiki-card searchable-card"><h4>Амулет Ветра</h4><p>+20% скорости бега и -25% перезарядки кувырка. (Зельеварка / Кузнец / Данж #3)</p></div>
+        <div class="wiki-card mystic-card searchable-card"><h4>Корона Бездны</h4><p>Эпическая реликвия из Сердца Тени Матриарха: +40 макс. HP, +25% урона, +15% брони! (Алтарь Магии)</p></div>
+        <div class="wiki-card mystic-card searchable-card"><h4>Звёздный амулет</h4><p>Легендарный артефакт из Звёздных осколков: +50 макс. HP, +2 HP/с реген, +25% урона и +25% скорости! (Зельеварка)</p></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 7: ALL 85 ITEMS ==================== -->
+    <section class="tab-panel" id="tab-items" data-title="Полный каталог предметов (85 шт.)">
+      <p>Полный справочник всех <strong>85</strong> предметов в игре (извлечён напрямую из исходного кода). Используйте фильтры по категориям или поиск в шапке.</p>
+      <div class="filter-bar" id="itemFilters"><button class="pill-btn active" data-filter-cat="Все">Все</button><button class="pill-btn" data-filter-cat="Оружие и инструменты">Оружие и инструменты</button><button class="pill-btn" data-filter-cat="Амулеты и реликвии">Амулеты и реликвии</button><button class="pill-btn" data-filter-cat="Еда и зелья">Еда и зелья</button><button class="pill-btn" data-filter-cat="Постройки и свет">Постройки и свет</button><button class="pill-btn" data-filter-cat="Артефакты и ядра">Артефакты и ядра</button><button class="pill-btn" data-filter-cat="Ресурсы и материалы">Ресурсы и материалы</button></div>
+      <div class="table-wrap">
+        <table class="wiki-table compact" id="itemsTable">
+          <thead><tr><th>Предмет</th><th>Категория</th><th class="num">Стак</th><th>Описание и назначение</th></tr></thead>
+          <tbody>
+            <tr class="searchable-row" data-cat="Ресурсы и материалы"><td><strong>Кремень</strong></td><td><span class="tag">Ресурсы и материалы</span></td><td class="num">20</td><td>Острый скол кремня для изготовления кирки.</td></tr>
+<tr class="searchable-row" data-cat="Ресурсы и материалы"><td><strong>Палка</strong></td><td><span class="tag">Ресурсы и материалы</span></td><td class="num">20</td><td>Крепкая ветка для рукоятей инструментов и полевой сумки.</td></tr>
+<tr class="searchable-row" data-cat="Ресурсы и материалы"><td><strong>Булыжник</strong></td><td><span class="tag">Ресурсы и материалы</span></td><td class="num">20</td><td>Тяжёлый булыжник, добывается киркой из валунов.</td></tr>
+<tr class="searchable-row" data-cat="Ресурсы и материалы"><td><strong>Дубовое бревно</strong></td><td><span class="tag">Ресурсы и материалы</span></td><td class="num">20</td><td>Прочное дубовое бревно, добывается топором из деревьев.</td></tr>
+<tr class="searchable-row" data-cat="Еда и зелья"><td><strong>Ягоды</strong></td><td><span class="tag">Еда и зелья</span></td><td class="num">20</td><td>Свежие лесные ягоды. ЛКМ в руках или клик в меню: съесть (+18 сытости).</td></tr>
+<tr class="searchable-row" data-cat="Ресурсы и материалы"><td><strong>Кожа</strong></td><td><span class="tag">Ресурсы и материалы</span></td><td class="num">20</td><td>Шкура диких животных для пошива полевой сумки и переплёта книг.</td></tr>
+<tr class="searchable-row" data-cat="Ресурсы и материалы"><td><strong>Верёвка</strong></td><td><span class="tag">Ресурсы и материалы</span></td><td class="num">20</td><td>Прочная верёвка, скрученная из высокой травы.</td></tr>
+<tr class="searchable-row" data-cat="Ресурсы и материалы"><td><strong>Высокая трава</strong></td><td><span class="tag">Ресурсы и материалы</span></td><td class="num">20</td><td>Пучок жёсткой травы. 3 шт. идут на крафт Верёвки.</td></tr>
+<tr class="searchable-row" data-cat="Ресурсы и материалы"><td><strong>Тростник</strong></td><td><span class="tag">Ресурсы и материалы</span></td><td class="num">20</td><td>Прибрежный тростник. 1 шт. перерабатывается в лист Бумаги.</td></tr>
+<tr class="searchable-row" data-cat="Ресурсы и материалы"><td><strong>Бумага</strong></td><td><span class="tag">Ресурсы и материалы</span></td><td class="num">20</td><td>Плотный лист пергаментной бумаги из тростника для книг и чертежей.</td></tr>
+<tr class="searchable-row" data-cat="Артефакты и ядра"><td><strong>Кристалл маны</strong></td><td><span class="tag">Артефакты и ядра</span></td><td class="num">20</td><td>Сгусток древнего эфира, созданный конденсацией 100 ед. Маны.</td></tr>
+<tr class="searchable-row" data-cat="Артефакты и ядра"><td><strong>Чертёж прототипа</strong></td><td><span class="tag">Артефакты и ядра</span></td><td class="num">20</td><td>Точный инженерный расчёт, выведенный при 100 ед. Концентрации.</td></tr>
+<tr class="searchable-row" data-cat="Артефакты и ядра"><td><strong>Книга магии</strong></td><td><span class="tag">Артефакты и ядра</span></td><td class="num">1</td><td>Гримуар пути Магии. Выберите в хотбаре и нажмите ЛКМ/ПКМ, чтобы открыть.</td></tr>
+<tr class="searchable-row" data-cat="Артефакты и ядра"><td><strong>Журнал инженера</strong></td><td><span class="tag">Артефакты и ядра</span></td><td class="num">1</td><td>Полевой журнал инженера. Выберите в хотбаре и нажмите ЛКМ/ПКМ, чтобы открыть.</td></tr>
+<tr class="searchable-row" data-cat="Ресурсы и материалы"><td><strong>Жёлудь</strong></td><td><span class="tag">Ресурсы и материалы</span></td><td class="num">20</td><td>Семя дуба. Наведите на сушу и нажмите ПКМ, чтобы посадить саженец.</td></tr>
+<tr class="searchable-row" data-cat="Еда и зелья"><td><strong>Маленькая туша</strong></td><td><span class="tag">Еда и зелья</span></td><td class="num">20</td><td>Небольшая охотничья туша телёнка.</td></tr>
+<tr class="searchable-row" data-cat="Еда и зелья"><td><strong>Большая туша</strong></td><td><span class="tag">Еда и зелья</span></td><td class="num">20</td><td>Крупная охотничья туша взрослой коровы.</td></tr>
+<tr class="searchable-row" data-cat="Оружие и инструменты"><td><strong>Кирка</strong></td><td><span class="tag">Оружие и инструменты</span></td><td class="num">1</td><td>Инструмент для добычи булыжника и боя (15 урона, замах 1.0 с).</td></tr>
+<tr class="searchable-row" data-cat="Оружие и инструменты"><td><strong>Топор</strong></td><td><span class="tag">Оружие и инструменты</span></td><td class="num">1</td><td>Инструмент для рубки деревьев и боя (25 урона, замах 1.0 с).</td></tr>
+<tr class="searchable-row" data-cat="Оружие и инструменты"><td><strong>Лопата</strong></td><td><span class="tag">Оружие и инструменты</span></td><td class="num">1</td><td>Выкапывает кусты с ягодами ([ЛКМ / ПКМ]), чтобы пересадить их куда угодно (12 урона).</td></tr>
+<tr class="searchable-row" data-cat="Постройки и свет"><td><strong>Факел</strong></td><td><span class="tag">Постройки и свет</span></td><td class="num">20</td><td>Защищает от ночных кошмаров. [ПКМ по земле]: поставить факел (горит 120 с, потом исчезает).</td></tr>
+<tr class="searchable-row" data-cat="Постройки и свет"><td><strong>Кострище</strong></td><td><span class="tag">Постройки и свет</span></td><td class="num">20</td><td>Постоянный каменный очаг. [ПКМ по земле]: установить. Кидайте [Q] брёвна (+60 с), траву (+15 с) и жёлуди (+5 с).</td></tr>
+<tr class="searchable-row" data-cat="Артефакты и ядра"><td><strong>Куст с ягодами</strong></td><td><span class="tag">Артефакты и ядра</span></td><td class="num">20</td><td>Выкопанный ягодный куст. [ПКМ по земле]: посадить куст где хочется.</td></tr>
+<tr class="searchable-row" data-cat="Еда и зелья"><td><strong>Сырое мясо</strong></td><td><span class="tag">Еда и зелья</span></td><td class="num">20</td><td>Свежее сырое мясо. Пожарьте на горящем кострище! Сырым даёт +12 сытости, -5 HP.</td></tr>
+<tr class="searchable-row" data-cat="Еда и зелья"><td><strong>Жареное мясо</strong></td><td><span class="tag">Еда и зелья</span></td><td class="num">20</td><td>Ароматное жареное мясо. [ЛКМ] или клик в меню: съесть (+42 сытости, +16 HP).</td></tr>
+<tr class="searchable-row" data-cat="Еда и зелья"><td><strong>Жареные ягоды</strong></td><td><span class="tag">Еда и зелья</span></td><td class="num">20</td><td>Тёплые печёные ягоды с костра. [ЛКМ]: съесть (+26 сытости, +6 HP).</td></tr>
+<tr class="searchable-row" data-cat="Ресурсы и материалы"><td><strong>Паутина</strong></td><td><span class="tag">Ресурсы и материалы</span></td><td class="num">20</td><td>Крепкая паутина пепельных пауков. Нужна для мази, брони, фонаря и спальника.</td></tr>
+<tr class="searchable-row" data-cat="Ресурсы и материалы"><td><strong>Клык зверя</strong></td><td><span class="tag">Ресурсы и материалы</span></td><td class="num">20</td><td>Острый клык сумеречного волка. Идёт на Клыкастый тесак и Волчий плащ.</td></tr>
+<tr class="searchable-row" data-cat="Артефакты и ядра"><td><strong>Угольное сердце</strong></td><td><span class="tag">Артефакты и ядра</span></td><td class="num">20</td><td>Тлеющее сердце Стража Леса. В кострище даёт +180 с (макс. пламя 10м)!</td></tr>
+<tr class="searchable-row" data-cat="Оружие и инструменты"><td><strong>Копьё</strong></td><td><span class="tag">Оружие и инструменты</span></td><td class="num">1</td><td>Охотничье копьё с увеличенной дальностью (34 урона, замах 0.75 с).</td></tr>
+<tr class="searchable-row" data-cat="Оружие и инструменты"><td><strong>Клыкастый тесак</strong></td><td><span class="tag">Оружие и инструменты</span></td><td class="num">1</td><td>Тяжёлый боевой тесак из волчьих клыков (48 урона, замах 0.68 с).</td></tr>
+<tr class="searchable-row" data-cat="Еда и зелья"><td><strong>Целебная мазь</strong></td><td><span class="tag">Еда и зелья</span></td><td class="num">20</td><td>Лечебный бальзам из трав и паутины. [ЛКМ]: восстановить +38 HP.</td></tr>
+<tr class="searchable-row" data-cat="Артефакты и ядра"><td><strong>Фонарь</strong></td><td><span class="tag">Артефакты и ядра</span></td><td class="num">1</td><td>Переносной фонарь! Пока в руках: даёт 6.5м света и защищает от ночных кошмаров.</td></tr>
+<tr class="searchable-row" data-cat="Артефакты и ядра"><td><strong>Спальный мешок</strong></td><td><span class="tag">Артефакты и ядра</span></td><td class="num">20</td><td>[ПКМ] вечером/ночью рядом с горящим кострищем: проспать до рассвета (+40 HP, -25 сытости).</td></tr>
+<tr class="searchable-row" data-cat="Ресурсы и материалы"><td><strong>Светящийся гриб</strong></td><td><span class="tag">Ресурсы и материалы</span></td><td class="num">20</td><td>Светящийся бирюзовый гриб из Пепельного болота. Идёт на Эликсир светлячка и Био-Эликсир.</td></tr>
+<tr class="searchable-row" data-cat="Ресурсы и материалы"><td><strong>Осколок эфира</strong></td><td><span class="tag">Ресурсы и материалы</span></td><td class="num">20</td><td>Сияющий кристалл из Эфирного разлома. Нужен для Посоха Света, Клинка Пустоты и Эфирной брони.</td></tr>
+<tr class="searchable-row" data-cat="Ресурсы и материалы"><td><strong>Железная руда</strong></td><td><span class="tag">Ресурсы и материалы</span></td><td class="num">20</td><td>Богатая железная руда из Багровой рощи. Нужна для Железного меча, Парового молота и Эфирной брони.</td></tr>
+<tr class="searchable-row" data-cat="Оружие и инструменты"><td><strong>Железный меч</strong></td><td><span class="tag">Оружие и инструменты</span></td><td class="num">1</td><td>Кованый железный меч с острым балансом (54 урона, замах 0.62 с).</td></tr>
+<tr class="searchable-row" data-cat="Еда и зелья"><td><strong>Эликсир светлячка</strong></td><td><span class="tag">Еда и зелья</span></td><td class="num">20</td><td>Светящийся отвар из болотных грибов. [ЛКМ]: +35 HP и 45 с яркого света вокруг вас!</td></tr>
+<tr class="searchable-row" data-cat="Оружие и инструменты"><td><strong>Посох Света</strong></td><td><span class="tag">Оружие и инструменты</span></td><td class="num">1</td><td>[Навык: Свет Магии] 44 урона, светит на 9м в руках, лечит +6 HP при ударе и усиливает заклинания [F]!</td></tr>
+<tr class="searchable-row" data-cat="Оружие и инструменты"><td><strong>Клинок Пустоты</strong></td><td><span class="tag">Оружие и инструменты</span></td><td class="num">1</td><td>[Навык: Тьма Магии] 68 урона, дальняя атака, вампиризм +8 HP при каждом ударе по врагу!</td></tr>
+<tr class="searchable-row" data-cat="Оружие и инструменты"><td><strong>Паровой молот</strong></td><td><span class="tag">Оружие и инструменты</span></td><td class="num">1</td><td>[Навык: Механика] 62 урона, мощнейшее отбрасывание, ломает камни/кристаллы/деревья в 2 раза быстрее!</td></tr>
+<tr class="searchable-row" data-cat="Еда и зелья"><td><strong>Био-Эликсир</strong></td><td><span class="tag">Еда и зелья</span></td><td class="num">20</td><td>[Навык: Био-Индустрия] [ЛКМ]: мгновенно +75 HP, +50 сытости и полная выносливость!</td></tr>
+<tr class="searchable-row" data-cat="Артефакты и ядра"><td><strong>Ядро льда</strong></td><td><span class="tag">Артефакты и ядра</span></td><td class="num">20</td><td>Ледяной кристалл с Кристальных големов и Короля Мороза. Нужен для Ледяной секиры, Термо-камня и Экзоброни.</td></tr>
+<tr class="searchable-row" data-cat="Артефакты и ядра"><td><strong>Паровое ядро</strong></td><td><span class="tag">Артефакты и ядра</span></td><td class="num">20</td><td>Древний паровой реактор с Автоматона Пепла (или крафт Механики II). Нужен для Тесла-винтовки и Титан-экзоброни.</td></tr>
+<tr class="searchable-row" data-cat="Ресурсы и материалы"><td><strong>Ядовитая железа</strong></td><td><span class="tag">Ресурсы и материалы</span></td><td class="num">20</td><td>Токсичная железа Болотного слизня. Идёт на сверхбыстрый Ядовитый кинжал.</td></tr>
+<tr class="searchable-row" data-cat="Оружие и инструменты"><td><strong>Тесла-винтовка</strong></td><td><span class="tag">Оружие и инструменты</span></td><td class="num">1</td><td>[Навык: Тесла-катушки] Дальнобойная винтовка! [ЛКМ] стреляет молнией на 28м (65 урона)!</td></tr>
+<tr class="searchable-row" data-cat="Оружие и инструменты"><td><strong>Ледяная секира</strong></td><td><span class="tag">Оружие и инструменты</span></td><td class="num">1</td><td>[Навык: Руна тепла / Гримуар тени] Тяжёлая ледяная секира (78 урона + заморозка атак врагов)!</td></tr>
+<tr class="searchable-row" data-cat="Оружие и инструменты"><td><strong>Ядовитый кинжал</strong></td><td><span class="tag">Оружие и инструменты</span></td><td class="num">1</td><td>Молниеносный ядовитый кинжал (42 урона, замах 0.38 с: высочайший DPS!).</td></tr>
+<tr class="searchable-row" data-cat="Артефакты и ядра"><td><strong>Термо-камень</strong></td><td><span class="tag">Артефакты и ядра</span></td><td class="num">1</td><td>Просто носите в инвентаре: автоматически выравнивает температуру тела к 36.6°C и зимой, и летом!</td></tr>
+<tr class="searchable-row" data-cat="Еда и зелья"><td><strong>Охлаждающий тоник</strong></td><td><span class="tag">Еда и зелья</span></td><td class="num">20</td><td>[ЛКМ]: мгновенно снимает летний перегрев (36.4°C), восстанавливает +30 HP и +25 сытости!</td></tr>
+<tr class="searchable-row" data-cat="Еда и зелья"><td><strong>Горячий отвар</strong></td><td><span class="tag">Еда и зелья</span></td><td class="num">20</td><td>[ЛКМ]: горячее походное рагу! Согревает зимой (+3.5°C), +65 сытости и +35 HP!</td></tr>
+<tr class="searchable-row" data-cat="Постройки и свет"><td><strong>Верстак</strong></td><td><span class="tag">Постройки и свет</span></td><td class="num">20</td><td>[ПКМ по земле]: поставить Верстак. Открывает продвинутые крафты, стены и станции рядом!</td></tr>
+<tr class="searchable-row" data-cat="Постройки и свет"><td><strong>Зельеварка</strong></td><td><span class="tag">Постройки и свет</span></td><td class="num">20</td><td>[ПКМ по земле]: поставить Зельеварку. Открывает крафт эликсиров и амулетов!</td></tr>
+<tr class="searchable-row" data-cat="Постройки и свет"><td><strong>Алтарь магии</strong></td><td><span class="tag">Постройки и свет</span></td><td class="num">20</td><td>[ПКМ по земле]: поставить Алтарь Магии. Открывает крафт посохов, рун и Эфирной брони!</td></tr>
+<tr class="searchable-row" data-cat="Постройки и свет"><td><strong>Пентаграмма воскр.</strong></td><td><span class="tag">Постройки и свет</span></td><td class="num">20</td><td>[ПКМ по земле]: начертить Пентаграмму! При гибели возрождаетесь прямо здесь с полным HP!</td></tr>
+<tr class="searchable-row" data-cat="Постройки и свет"><td><strong>Инженерный завод</strong></td><td><span class="tag">Постройки и свет</span></td><td class="num">20</td><td>[ПКМ по земле]: построить Инженерный Завод. Открывает крафт Тесла-оружия, ядер и Экзоброни!</td></tr>
+<tr class="searchable-row" data-cat="Постройки и свет"><td><strong>Электростанция</strong></td><td><span class="tag">Постройки и свет</span></td><td class="num">20</td><td>[ПКМ по земле]: построить Электростанцию! Даёт 14м вечного света, энергию и ускоряет реген Маны/Концентрации!</td></tr>
+<tr class="searchable-row" data-cat="Постройки и свет"><td><strong>Стена дома</strong></td><td><span class="tag">Постройки и свет</span></td><td class="num">20</td><td>[ПКМ по земле]: поставить деревянную стену дома (3×2.8м). Не пропускает монстров!</td></tr>
+<tr class="searchable-row" data-cat="Постройки и свет"><td><strong>Каменная стена</strong></td><td><span class="tag">Постройки и свет</span></td><td class="num">20</td><td>[ПКМ по земле]: поставить каменную стену крепости. Надёжная защита базы от орд и боссов!</td></tr>
+<tr class="searchable-row" data-cat="Постройки и свет"><td><strong>Забор-частокол</strong></td><td><span class="tag">Постройки и свет</span></td><td class="num">20</td><td>[ПКМ по земле]: поставить заострённый забор-частокол вокруг участка. Блокирует мобов!</td></tr>
+<tr class="searchable-row" data-cat="Постройки и свет"><td><strong>Крыша дома</strong></td><td><span class="tag">Постройки и свет</span></td><td class="num">20</td><td>[ПКМ по земле]: поставить навес/крышу дома! Даёт уютное тепло +5°C и укрытие!</td></tr>
+<tr class="searchable-row" data-cat="Постройки и свет"><td><strong>Уличный фонарь</strong></td><td><span class="tag">Постройки и свет</span></td><td class="num">20</td><td>[ПКМ по земле]: поставить уличный фонарь. Вечный свет 9м вокруг: отпугивает ночных Кошмаров!</td></tr>
+<tr class="searchable-row" data-cat="Постройки и свет"><td><strong>Тесла-башня</strong></td><td><span class="tag">Постройки и свет</span></td><td class="num">20</td><td>[ПКМ по земле]: поставить авто-турель! Сама бьёт молнией всех врагов в радиусе 16м (35 урона)!</td></tr>
+<tr class="searchable-row" data-cat="Амулеты и реликвии"><td><strong>Амулет Жизни</strong></td><td><span class="tag">Амулеты и реликвии</span></td><td class="num">1</td><td>[ЛКМ / клик в E]: надеть Амулет Жизни (+40 макс. HP и +1.5 HP/с реген)!</td></tr>
+<tr class="searchable-row" data-cat="Амулеты и реликвии"><td><strong>Амулет Мороза</strong></td><td><span class="tag">Амулеты и реликвии</span></td><td class="num">1</td><td>[ЛКМ / клик в E]: надеть Амулет Мороза (+12°C термозащиты и +15% урона)!</td></tr>
+<tr class="searchable-row" data-cat="Амулеты и реликвии"><td><strong>Амулет Ветра</strong></td><td><span class="tag">Амулеты и реликвии</span></td><td class="num">1</td><td>[ЛКМ / клик в E]: надеть Амулет Ветра (+22% скорости бега и +40 выносливости)!</td></tr>
+<tr class="searchable-row" data-cat="Артефакты и ядра"><td><strong>Золотая монета</strong></td><td><span class="tag">Артефакты и ядра</span></td><td class="num">20</td><td>Древнее золото. Используйте для торговли с деревенскими торговцами [ЛКМ]!</td></tr>
+<tr class="searchable-row" data-cat="Артефакты и ядра"><td><strong>Свиток заклинаний</strong></td><td><span class="tag">Артефакты и ядра</span></td><td class="num">20</td><td>[ЛКМ]: изучить Древний свиток: +1 Очко навыков и разблокировка заклинаний!</td></tr>
+<tr class="searchable-row" data-cat="Артефакты и ядра"><td><strong>Забытый чертёж</strong></td><td><span class="tag">Артефакты и ядра</span></td><td class="num">20</td><td>[ЛКМ]: расшифровать Забытый чертёж: +1 Очко навыков и +1 Чертёж прототипа!</td></tr>
+<tr class="searchable-row" data-cat="Постройки и свет"><td><strong>Сундук базы (16 сл.)</strong></td><td><span class="tag">Постройки и свет</span></td><td class="num">20</td><td>[ПКМ по земле]: поставить Сундук на 16 слотов! Хранит ваши вещи и сохраняется на диск.</td></tr>
+<tr class="searchable-row" data-cat="Постройки и свет"><td><strong>Грядка трав</strong></td><td><span class="tag">Постройки и свет</span></td><td class="num">20</td><td>[ПКМ по земле]: разбить Грядку! Каждый день даёт урожай: Светящийся гриб, Ягоды и Тростник!</td></tr>
+<tr class="searchable-row" data-cat="Артефакты и ядра"><td><strong>Сердце Бездны</strong></td><td><span class="tag">Артефакты и ядра</span></td><td class="num">20</td><td>Трофей босса Матриарха Бездны! Нужен для легендарной Короны Бездны и Посоха Бури.</td></tr>
+<tr class="searchable-row" data-cat="Амулеты и реликвии"><td><strong>Корона Бездны</strong></td><td><span class="tag">Амулеты и реликвии</span></td><td class="num">1</td><td>[Амулет] Легендарный артефакт: +35% урона, +30 макс. HP и +15% шанс крит-удара!</td></tr>
+<tr class="searchable-row" data-cat="Оружие и инструменты"><td><strong>Посох Бури</strong></td><td><span class="tag">Оружие и инструменты</span></td><td class="num">1</td><td>[Алтарь + Книга] Легендарный Посох Бури: бьёт цепной молнией до 22м (68 урона)!</td></tr>
+<tr class="searchable-row" data-cat="Еда и зелья"><td><strong>Зелье исцеления</strong></td><td><span class="tag">Еда и зелья</span></td><td class="num">20</td><td>[ЛКМ]: мгновенно восстанавливает +65 HP в разгар боя!</td></tr>
+<tr class="searchable-row" data-cat="Артефакты и ядра"><td><strong>Тотем телепорта</strong></td><td><span class="tag">Артефакты и ядра</span></td><td class="num">20</td><td>[ЛКМ]: мгновенно телепортирует вас домой к Пентаграмме или на стартовую поляну!</td></tr>
+<tr class="searchable-row" data-cat="Оружие и инструменты"><td><strong>Удочка</strong></td><td><span class="tag">Оружие и инструменты</span></td><td class="num">1</td><td>[ЛКМ / ПКМ у воды]: ловить рыбу и затонувшие сокровища в реках и озёрах!</td></tr>
+<tr class="searchable-row" data-cat="Еда и зелья"><td><strong>Речная рыба</strong></td><td><span class="tag">Еда и зелья</span></td><td class="num">20</td><td>Свежая речная рыба! Пожарьте на Кострище (+48 сыт., +22 HP) или съешьте сырой.</td></tr>
+<tr class="searchable-row" data-cat="Еда и зелья"><td><strong>Жареная рыба</strong></td><td><span class="tag">Еда и зелья</span></td><td class="num">20</td><td>Ароматная жареная рыба с костра! [ЛКМ]: +48 сытости и +22 HP!</td></tr>
+<tr class="searchable-row" data-cat="Еда и зелья"><td><strong>Золотой карп</strong></td><td><span class="tag">Еда и зелья</span></td><td class="num">20</td><td>Редчайший золотой карп! [ЛКМ]: +40 HP, +35 сытости и +2 Золотые монеты!</td></tr>
+<tr class="searchable-row" data-cat="Артефакты и ядра"><td><strong>Талисман Духа</strong></td><td><span class="tag">Артефакты и ядра</span></td><td class="num">1</td><td>[ЛКМ]: призывает верного Духа-Спутника! Светит 6.5м и сам бьёт врагов дух-молниями!</td></tr>
+<tr class="searchable-row" data-cat="Артефакты и ядра"><td><strong>Звёздный осколок</strong></td><td><span class="tag">Артефакты и ядра</span></td><td class="num">20</td><td>Осколок упавшего метеорита! Идёт на легендарный Звёздный клинок и Звёздный амулет.</td></tr>
+<tr class="searchable-row" data-cat="Оружие и инструменты"><td><strong>Звёздный клинок</strong></td><td><span class="tag">Оружие и инструменты</span></td><td class="num">1</td><td>ЛЕГЕНДАРНЫЙ клинок из звёздной стали: 86 урона, быстрый замах 0.55 с и +25% крит!</td></tr>
+<tr class="searchable-row" data-cat="Амулеты и реликвии"><td><strong>Звёздный амулет</strong></td><td><span class="tag">Амулеты и реликвии</span></td><td class="num">1</td><td>[Амулет] Метеоритный артефакт: +50 HP, +2.0 HP/с, +25% урона и +25% скорости!</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 8: ALL 57 RECIPES ==================== -->
+    <section class="tab-panel" id="tab-craft" data-title="Крафт и Рецепты (57 рецептов)">
+      <p>Система крафта разделена на <strong>базовый крафт в инвентаре</strong> (<kbd>E</kbd>) и <strong>продвинутый крафт на станциях</strong> (нужно подойти в радиус 8м к Верстаку, Зельеварке, Алтарю Магии или Заводу). Некоторые рецепты дополнительно требуют <strong>Книгу магии</strong>, <strong>Журнал инженера</strong> или открытый навык в <kbd>Tab</kbd>.</p>
+      <div class="filter-bar" id="recipeFilters"><button class="pill-btn active" data-filter-station="Все">Все</button><button class="pill-btn" data-filter-station="Вручную [E]">Вручную [E]</button><button class="pill-btn" data-filter-station="Верстак">Верстак</button><button class="pill-btn" data-filter-station="Зельеварка">Зельеварка</button><button class="pill-btn" data-filter-station="Алтарь Магии">Алтарь Магии</button><button class="pill-btn" data-filter-station="Инженерный Завод / Электростанция">Инженерный Завод / Электростанция</button></div>
+      <div class="table-wrap">
+        <table class="wiki-table compact" id="recipesTable">
+          <thead><tr><th>Рецепт</th><th>Станция</th><th>Ингредиенты</th><th>Требования</th></tr></thead>
+          <tbody>
+            <tr class="searchable-row" data-station="Вручную [E]"><td><strong>Верёвка</strong></td><td><span class="tag">Вручную [E]</span></td><td>Высокая трава ×3</td><td><span class="muted">Нет</span></td></tr>
+<tr class="searchable-row" data-station="Вручную [E]"><td><strong>Бумага</strong></td><td><span class="tag">Вручную [E]</span></td><td>Тростник ×1</td><td><span class="muted">Нет</span></td></tr>
+<tr class="searchable-row" data-station="Вручную [E]"><td><strong>Факел</strong></td><td><span class="tag">Вручную [E]</span></td><td>Высокая трава ×1, Палка ×1</td><td><span class="muted">Нет</span></td></tr>
+<tr class="searchable-row" data-station="Вручную [E]"><td><strong>Кострище</strong></td><td><span class="tag">Вручную [E]</span></td><td>Дубовое бревно ×5, Булыжник ×10, Высокая трава ×3</td><td><span class="muted">Нет</span></td></tr>
+<tr class="searchable-row" data-station="Вручную [E]"><td><strong>Кирка</strong></td><td><span class="tag">Вручную [E]</span></td><td>Кремень ×2, Палка ×1, Верёвка ×1</td><td><span class="muted">Нет</span></td></tr>
+<tr class="searchable-row" data-station="Вручную [E]"><td><strong>Топор</strong></td><td><span class="tag">Вручную [E]</span></td><td>Булыжник ×3, Палка ×1, Верёвка ×1</td><td><span class="muted">Нет</span></td></tr>
+<tr class="searchable-row" data-station="Вручную [E]"><td><strong>Лопата</strong></td><td><span class="tag">Вручную [E]</span></td><td>Булыжник ×2, Палка ×2, Верёвка ×1</td><td><span class="muted">Нет</span></td></tr>
+<tr class="searchable-row" data-station="Вручную [E]"><td><strong>Копьё</strong></td><td><span class="tag">Вручную [E]</span></td><td>Палка ×2, Кремень ×2, Верёвка ×1</td><td><span class="muted">Нет</span></td></tr>
+<tr class="searchable-row" data-station="Верстак"><td><strong>Клыкастый тесак</strong></td><td><span class="tag">Верстак</span></td><td>Клык зверя ×2, Булыжник ×2, Палка ×1, Верёвка ×1</td><td><span class="muted">Нет</span></td></tr>
+<tr class="searchable-row" data-station="Верстак"><td><strong>Железный меч</strong></td><td><span class="tag">Верстак</span></td><td>Железная руда ×3, Дубовое бревно ×1, Кожа ×1</td><td><span class="muted">Нет</span></td></tr>
+<tr class="searchable-row" data-station="Верстак"><td><strong>Ядовитый кинжал</strong></td><td><span class="tag">Верстак</span></td><td>Ядовитая железа ×2, Железная руда ×2, Палка ×1</td><td><span class="muted">Нет</span></td></tr>
+<tr class="searchable-row" data-station="Алтарь Магии"><td><strong>Посох Света</strong></td><td><span class="tag">Алтарь Магии</span></td><td>Дубовое бревно ×2, Осколок эфира ×2, Кристалл маны ×1</td><td><span class="tag tag-purple">Книга магии</span> <span class="tag tag-gold">Светлая магия I (Искра рассвета)</span></td></tr>
+<tr class="searchable-row" data-station="Алтарь Магии"><td><strong>Клинок Пустоты</strong></td><td><span class="tag">Алтарь Магии</span></td><td>Дубовое бревно ×2, Осколок эфира ×2, Клык зверя ×2, Кристалл маны ×1</td><td><span class="tag tag-purple">Книга магии</span> <span class="tag tag-gold">Тёмная магия I (Шёпот пепла)</span></td></tr>
+<tr class="searchable-row" data-station="Алтарь Магии"><td><strong>Ледяная секира</strong></td><td><span class="tag">Алтарь Магии</span></td><td>Ядро льда ×2, Железная руда ×3, Дубовое бревно ×2</td><td><span class="tag tag-purple">Книга магии</span> <span class="tag tag-gold">Магия II (Руна тепла / Гримуар тени)</span></td></tr>
+<tr class="searchable-row" data-station="Инженерный Завод / Электростанция"><td><strong>Паровой молот</strong></td><td><span class="tag">Инженерный Завод / Электростанция</span></td><td>Железная руда ×3, Дубовое бревно ×2, Чертёж прототипа ×1</td><td><span class="tag tag-gold">Паровая ковка (Механика I)</span></td></tr>
+<tr class="searchable-row" data-station="Инженерный Завод / Электростанция"><td><strong>Тесла-винтовка</strong></td><td><span class="tag">Инженерный Завод / Электростанция</span></td><td>Железная руда ×3, Осколок эфира ×2, Паровое ядро ×1</td><td><span class="tag tag-purple">Журнал инженера</span> <span class="tag tag-gold">Тесла-катушки (Механика IV)</span></td></tr>
+<tr class="searchable-row" data-station="Инженерный Завод / Электростанция"><td><strong>Паровое ядро</strong></td><td><span class="tag">Инженерный Завод / Электростанция</span></td><td>Железная руда ×4, Угольное сердце ×2, Чертёж прототипа ×1</td><td><span class="tag tag-gold">Паровой реактор (Механика II)</span></td></tr>
+<tr class="searchable-row" data-station="Вручную [E]"><td><strong>Целебная мазь</strong></td><td><span class="tag">Вручную [E]</span></td><td>Высокая трава ×2, Ягоды ×2, Паутина ×1</td><td><span class="muted">Нет</span></td></tr>
+<tr class="searchable-row" data-station="Зельеварка"><td><strong>Эликсир светлячка</strong></td><td><span class="tag">Зельеварка</span></td><td>Светящийся гриб ×2, Ягоды ×1</td><td><span class="muted">Нет</span></td></tr>
+<tr class="searchable-row" data-station="Зельеварка"><td><strong>Охлаждающий тоник</strong></td><td><span class="tag">Зельеварка</span></td><td>Светящийся гриб ×1, Ягоды ×2, Паутина ×1</td><td><span class="muted">Нет</span></td></tr>
+<tr class="searchable-row" data-station="Верстак"><td><strong>Горячий отвар</strong></td><td><span class="tag">Верстак</span></td><td>Жареное мясо ×1, Жареные ягоды ×2, Дубовое бревно ×1</td><td><span class="muted">Нет</span></td></tr>
+<tr class="searchable-row" data-station="Зельеварка"><td><strong>Био-Эликсир</strong></td><td><span class="tag">Зельеварка</span></td><td>Светящийся гриб ×2, Ягоды ×2, Паутина ×1</td><td><span class="tag tag-gold">Полевая алхимия (Био I)</span></td></tr>
+<tr class="searchable-row" data-station="Зельеварка"><td><strong>Термо-камень</strong></td><td><span class="tag">Зельеварка</span></td><td>Булыжник ×4, Угольное сердце ×1, Ядро льда ×1</td><td><span class="muted">Нет</span></td></tr>
+<tr class="searchable-row" data-station="Верстак"><td><strong>Фонарь</strong></td><td><span class="tag">Верстак</span></td><td>Палка ×2, Кремень ×3, Паутина ×2</td><td><span class="muted">Нет</span></td></tr>
+<tr class="searchable-row" data-station="Вручную [E]"><td><strong>Спальный мешок</strong></td><td><span class="tag">Вручную [E]</span></td><td>Высокая трава ×6, Паутина ×4, Кожа ×2</td><td><span class="muted">Нет</span></td></tr>
+<tr class="searchable-row" data-station="Вручную [E]"><td><strong>Кожаная броня (35%)</strong></td><td><span class="tag">Вручную [E]</span></td><td>Кожа ×5, Верёвка ×3, Паутина ×2</td><td><span class="muted">Нет</span></td></tr>
+<tr class="searchable-row" data-station="Верстак"><td><strong>Волчий плащ (55%)</strong></td><td><span class="tag">Верстак</span></td><td>Кожа ×4, Клык зверя ×3, Паутина ×4</td><td><span class="muted">Нет</span></td></tr>
+<tr class="searchable-row" data-station="Алтарь Магии"><td><strong>Эфирная броня (72%)</strong></td><td><span class="tag">Алтарь Магии</span></td><td>Железная руда ×4, Осколок эфира ×3, Паутина ×4</td><td><span class="tag tag-gold">3+ открытых навыка [Tab]</span></td></tr>
+<tr class="searchable-row" data-station="Инженерный Завод / Электростанция"><td><strong>Титан-экзоброня (82%)</strong></td><td><span class="tag">Инженерный Завод / Электростанция</span></td><td>Железная руда ×6, Паровое ядро ×2, Ядро льда ×2</td><td><span class="tag tag-purple">Журнал инженера</span> <span class="tag tag-gold">Титановый экзоскелет или 5+ навыков</span></td></tr>
+<tr class="searchable-row" data-station="Вручную [E]"><td><strong>Полевая сумка (+10)</strong></td><td><span class="tag">Вручную [E]</span></td><td>Кожа ×4, Палка ×4, Верёвка ×6</td><td><span class="muted">Нет</span></td></tr>
+<tr class="searchable-row" data-station="Вручную [E]"><td><strong>Книга магии</strong></td><td><span class="tag">Вручную [E]</span></td><td>Кожа ×3, Кристалл маны ×1, Бумага ×10</td><td><span class="tag tag-gold">Азы колдовства (Храм: Магия)</span></td></tr>
+<tr class="searchable-row" data-station="Вручную [E]"><td><strong>Журнал инженера</strong></td><td><span class="tag">Вручную [E]</span></td><td>Кожа ×3, Чертёж прототипа ×1, Бумага ×10</td><td><span class="tag tag-gold">Эврика (Храм: Технологии)</span></td></tr>
+<tr class="searchable-row" data-station="Вручную [E]"><td><strong>Верстак (Станция)</strong></td><td><span class="tag">Вручную [E]</span></td><td>Дубовое бревно ×6, Булыжник ×4, Верёвка ×2</td><td><span class="muted">Нет</span></td></tr>
+<tr class="searchable-row" data-station="Верстак"><td><strong>Зельеварка (Станция)</strong></td><td><span class="tag">Верстак</span></td><td>Дубовое бревно ×4, Булыжник ×4, Светящийся гриб ×3</td><td><span class="muted">Нет</span></td></tr>
+<tr class="searchable-row" data-station="Верстак"><td><strong>Алтарь Магии</strong></td><td><span class="tag">Верстак</span></td><td>Булыжник ×8, Осколок эфира ×4, Кристалл маны ×1</td><td><span class="tag tag-purple">Книга магии</span></td></tr>
+<tr class="searchable-row" data-station="Верстак"><td><strong>Пентаграмма воскр.</strong></td><td><span class="tag">Верстак</span></td><td>Булыжник ×6, Угольное сердце ×1, Осколок эфира ×3, Кристалл маны ×1</td><td><span class="tag tag-purple">Книга магии</span></td></tr>
+<tr class="searchable-row" data-station="Верстак"><td><strong>Инженерный Завод</strong></td><td><span class="tag">Верстак</span></td><td>Железная руда ×6, Дубовое бревно ×6, Чертёж прототипа ×1</td><td><span class="tag tag-purple">Журнал инженера</span></td></tr>
+<tr class="searchable-row" data-station="Верстак"><td><strong>Электростанция</strong></td><td><span class="tag">Верстак</span></td><td>Железная руда ×8, Угольное сердце ×2, Осколок эфира ×3</td><td><span class="tag tag-purple">Журнал инженера</span></td></tr>
+<tr class="searchable-row" data-station="Вручную [E]"><td><strong>Стена дома</strong></td><td><span class="tag">Вручную [E]</span></td><td>Дубовое бревно ×3, Верёвка ×1</td><td><span class="muted">Нет</span></td></tr>
+<tr class="searchable-row" data-station="Верстак"><td><strong>Каменная стена</strong></td><td><span class="tag">Верстак</span></td><td>Булыжник ×5, Дубовое бревно ×1</td><td><span class="muted">Нет</span></td></tr>
+<tr class="searchable-row" data-station="Вручную [E]"><td><strong>Забор-частокол</strong></td><td><span class="tag">Вручную [E]</span></td><td>Дубовое бревно ×2, Палка ×2</td><td><span class="muted">Нет</span></td></tr>
+<tr class="searchable-row" data-station="Вручную [E]"><td><strong>Крыша дома</strong></td><td><span class="tag">Вручную [E]</span></td><td>Дубовое бревно ×4, Высокая трава ×4</td><td><span class="muted">Нет</span></td></tr>
+<tr class="searchable-row" data-station="Вручную [E]"><td><strong>Уличный фонарь</strong></td><td><span class="tag">Вручную [E]</span></td><td>Дубовое бревно ×2, Железная руда ×1, Факел ×1</td><td><span class="muted">Нет</span></td></tr>
+<tr class="searchable-row" data-station="Инженерный Завод / Электростанция"><td><strong>Тесла-башня (Турель)</strong></td><td><span class="tag">Инженерный Завод / Электростанция</span></td><td>Железная руда ×6, Осколок эфира ×3, Паровое ядро ×1</td><td><span class="tag tag-purple">Журнал инженера</span></td></tr>
+<tr class="searchable-row" data-station="Зельеварка"><td><strong>Амулет Жизни</strong></td><td><span class="tag">Зельеварка</span></td><td>Золотая монета ×2, Светящийся гриб ×3, Паутина ×2</td><td><span class="muted">Нет</span></td></tr>
+<tr class="searchable-row" data-station="Зельеварка"><td><strong>Амулет Мороза</strong></td><td><span class="tag">Зельеварка</span></td><td>Ядро льда ×1, Осколок эфира ×2, Верёвка ×2</td><td><span class="muted">Нет</span></td></tr>
+<tr class="searchable-row" data-station="Зельеварка"><td><strong>Амулет Ветра</strong></td><td><span class="tag">Зельеварка</span></td><td>Осколок эфира ×2, Паутина ×3, Клык зверя ×2</td><td><span class="muted">Нет</span></td></tr>
+<tr class="searchable-row" data-station="Верстак"><td><strong>Сундук базы (16 сл.)</strong></td><td><span class="tag">Верстак</span></td><td>Дубовое бревно ×6, Железная руда ×2</td><td><span class="muted">Нет</span></td></tr>
+<tr class="searchable-row" data-station="Верстак"><td><strong>Грядка трав</strong></td><td><span class="tag">Верстак</span></td><td>Дубовое бревно ×4, Высокая трава ×4, Ягоды ×2</td><td><span class="muted">Нет</span></td></tr>
+<tr class="searchable-row" data-station="Зельеварка"><td><strong>Зелье исцеления (+65)</strong></td><td><span class="tag">Зельеварка</span></td><td>Ягоды ×3, Светящийся гриб ×1</td><td><span class="muted">Нет</span></td></tr>
+<tr class="searchable-row" data-station="Алтарь Магии"><td><strong>Тотем телепорта</strong></td><td><span class="tag">Алтарь Магии</span></td><td>Осколок эфира ×2, Булыжник ×4, Кристалл маны ×1</td><td><span class="muted">Нет</span></td></tr>
+<tr class="searchable-row" data-station="Алтарь Магии"><td><strong>Корона Бездны</strong></td><td><span class="tag">Алтарь Магии</span></td><td>Сердце Бездны ×1, Осколок эфира ×3, Золотая монета ×3</td><td><span class="tag tag-purple">Книга магии</span></td></tr>
+<tr class="searchable-row" data-station="Алтарь Магии"><td><strong>Посох Бури (22м)</strong></td><td><span class="tag">Алтарь Магии</span></td><td>Сердце Бездны ×1, Осколок эфира ×3, Дубовое бревно ×2, Кристалл маны ×1</td><td><span class="tag tag-purple">Книга магии</span></td></tr>
+<tr class="searchable-row" data-station="Вручную [E]"><td><strong>Удочка (Рыбалка)</strong></td><td><span class="tag">Вручную [E]</span></td><td>Палка ×3, Верёвка ×2, Паутина ×1</td><td><span class="muted">Нет</span></td></tr>
+<tr class="searchable-row" data-station="Зельеварка"><td><strong>Талисман Духа-Спутника</strong></td><td><span class="tag">Зельеварка</span></td><td>Осколок эфира ×2, Светящийся гриб ×2, Паутина ×2</td><td><span class="muted">Нет</span></td></tr>
+<tr class="searchable-row" data-station="Алтарь Магии"><td><strong>Звёздный клинок (86 ур.)</strong></td><td><span class="tag">Алтарь Магии</span></td><td>Звёздный осколок ×2, Железная руда ×4, Осколок эфира ×3</td><td><span class="muted">Нет</span></td></tr>
+<tr class="searchable-row" data-station="Зельеварка"><td><strong>Звёздный амулет</strong></td><td><span class="tag">Зельеварка</span></td><td>Звёздный осколок ×2, Золотая монета ×4, Осколок эфира ×2</td><td><span class="muted">Нет</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 9: BASE BUILDINGS & FIRE ==================== -->
+    <section class="tab-panel" id="tab-buildings" data-title="Строительство базы, Станции и Огонь">
+      <p>Стройте защищённую базу где угодно на суше по <kbd>ПКМ</kbd> (все постройки сохраняются в файле мира, стены и заборы физически блокируют враждебных мобов, а разобрать постройку можно по <kbd>ПКМ</kbd>: предмет выпадет обратно на землю).</p>
+
+      <h2>Огонь и Освещение (защита от ночных Кошмаров)</h2>
+      <div class="two-col">
+        <div class="wiki-card searchable-card">
+          <h3>Факел</h3>
+          <div class="stat-strip"><span class="stat-chip">Горит: 120 сек</span><span class="stat-chip">Свет: 5.0 м во все стороны</span></div>
+          <p>Ставится на землю по <kbd>ПКМ</kbd> (крафт: 2 Высокой травы + 2 Палки). Освещает чёткий безопасный круг радиусом 5м и исчезает через 120 секунд.</p>
+        </div>
+        <div class="wiki-card searchable-card">
+          <h3>Кострище</h3>
+          <div class="stat-strip"><span class="stat-chip">Постоянное</span><span class="stat-chip">Свет: 2–10 м от топлива</span><span class="stat-chip">Жарка еды</span></div>
+          <p>Стоит пока не сломаете (5 Брёвен + 10 Булыжника + 3 Травы). Кидайте топливо на <kbd>Q</kbd> или кликайте с ним в руках: <strong>Жёлудь (+5с)</strong>, <strong>Трава (+15с)</strong>, <strong>Бревно (+60с)</strong>, <strong>Огненное ядро (+180с)</strong>. На горящем кострище жарятся мясо, ягоды, рыба и туши коров!</p>
+        </div>
+      </div>
+
+      <h2>Все 14 построек базы</h2>
+      <div class="table-wrap">
+        <table class="wiki-table">
+          <thead><tr><th>Постройка</th><th>Роль / Эффект</th><th>Свет</th><th>Защита</th></tr></thead>
+          <tbody>
+            <tr class="searchable-row"><td><strong>Верстак</strong></td><td>Открывает рецепты оружия, брони, стен, сундука и станций (радиус 8м)</td><td>-</td><td>Станция</td></tr>
+            <tr class="searchable-row"><td><strong>Зельеварка</strong></td><td>Крафт зелий, эликсиров, Термокамня, амулетов и Талисмана Духа</td><td>5.5 м</td><td>Станция</td></tr>
+            <tr class="searchable-row"><td><strong>Алтарь Магии</strong></td><td>Магическое оружие, Посох Бури, Звёздный клинок, Корона Бездны, Тотем телепорта</td><td>8.0 м</td><td>Станция</td></tr>
+            <tr class="searchable-row"><td><strong>Пентаграмма воскрешения</strong></td><td>Устанавливает точку возрождения после смерти и цель для Тотема телепорта</td><td>7.5 м</td><td>Точка дома</td></tr>
+            <tr class="searchable-row"><td><strong>Инженерный Завод</strong></td><td>Паровой молот, Паровое ядро, Тесла-винтовка, Тесла-башня, Титан-экзоброня</td><td>-</td><td>Станция</td></tr>
+            <tr class="searchable-row"><td><strong>Электростанция</strong></td><td>Заменяет Завод и освещает огромную территорию базы</td><td>14.0 м</td><td>Энергия + свет</td></tr>
+            <tr class="searchable-row"><td><strong>Тесла-башня</strong></td><td>Автоматическая турель: бьёт врагов и боссов молнией (35 ур. каждые 1.8с, 16.5м)</td><td>5.5 м</td><td>Авто-оборона</td></tr>
+            <tr class="searchable-row"><td><strong>Сундук базы</strong></td><td>Интерактивное хранилище на 16 слотов (<kbd>ЛКМ</kbd>), сохраняется в сейве</td><td>-</td><td>Хранилище</td></tr>
+            <tr class="searchable-row"><td><strong>Грядка трав</strong></td><td>Каждое утро на рассвете созревает урожай: Ягоды ×2, Гриб ×1, Тростник ×2 (<kbd>ЛКМ</kbd>)</td><td>-</td><td>Ферма</td></tr>
+            <tr class="searchable-row"><td><strong>Деревянная стена</strong></td><td>Крепкая стена базы, физически останавливает мобов</td><td>-</td><td>Барьер</td></tr>
+            <tr class="searchable-row"><td><strong>Каменная стена</strong></td><td>Усиленная каменная стена крепости, останавливает мобов</td><td>-</td><td>Барьер</td></tr>
+            <tr class="searchable-row"><td><strong>Забор</strong></td><td>Ограда для периметра и загонов, блокирует мобов</td><td>-</td><td>Барьер</td></tr>
+            <tr class="searchable-row"><td><strong>Деревянная крыша</strong></td><td>Даёт укрытие от холода (+5°C «Уютное тепло» в радиусе 3.6м)</td><td>-</td><td>Укрытие +5°C</td></tr>
+            <tr class="searchable-row"><td><strong>Фонарный столб</strong></td><td>Постоянное уличное освещение базы, отгоняет ночных Кошмаров</td><td>9.0 м</td><td>Свет</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 10: SKILLS, SPELLS & QUESTS ==================== -->
+    <section class="tab-panel" id="tab-skills" data-title="Навыки, Заклинания и Дневник заданий">
+      <h2>Активные заклинания и способности (R / F / G / V)</h2>
+      <div class="table-wrap">
+        <table class="wiki-table">
+          <thead><tr><th>Клавиша</th><th>Заклинание / Способность</th><th>Стоимость</th><th>Перезарядка</th><th>Эффект</th></tr></thead>
+          <tbody>
+            <tr class="searchable-row"><td><kbd>R</kbd></td><td><strong>Вспышка Света</strong> (Магия) / <strong>Паровой Форсаж</strong> (Техн.)</td><td>Ресурс пути</td><td>Перезарядка</td><td>Магия: яркая аура света + удар по врагам; Технологии: +40% урона и ускорение!</td></tr>
+            <tr class="searchable-row"><td><kbd>F</kbd></td><td><strong>Огненный шар</strong></td><td>18 Маны/Конц.</td><td>4.0 с</td><td>Снаряд (24 м/с), взрыв по области 5.6м на <strong>55 урона</strong> (усиливается навыками)</td></tr>
+            <tr class="searchable-row"><td><kbd>G</kbd></td><td><strong>Морозная Нова</strong> (нужно 2+ навыка или посох/молот)</td><td>22 Маны/Конц.</td><td>7.5 с</td><td>Ледяной взрыв радиусом 8.5м: <strong>38 урона</strong> + заморозка и отбрасывание всех врагов!</td></tr>
+            <tr class="searchable-row"><td><kbd>V</kbd></td><td><strong>Эфирный скачок / Паровой рывок</strong></td><td>15 Маны/Конц.</td><td>5.0 с</td><td>Мгновенный рывок на 10.5м вперёд + 0.6с неуязвимости + 35 выносливости!</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Дневник Приключений [J]: все 10 заданий</h2>
+      <div class="table-wrap">
+        <table class="wiki-table compact">
+          <thead><tr><th>#</th><th>Задание</th><th>Цель</th><th>Награда</th></tr></thead>
+          <tbody>
+            <tr class="searchable-row"><td class="num">1</td><td><strong>Первые инструменты</strong></td><td>Скрафтите Кирку, Топор или Лопату в инвентаре [E]</td><td>+2 Золота</td></tr>
+            <tr class="searchable-row"><td class="num">2</td><td><strong>Укротитель огня</strong></td><td>Установите Кострище на земле [ПКМ], чтобы пережить ночь</td><td>+2 Золота</td></tr>
+            <tr class="searchable-row"><td class="num">3</td><td><strong>Крепость выжившего</strong></td><td>Постройте 3 элемента базы (Верстак, стены, заборы, крышу)</td><td>+4 Золота, +1 SP</td></tr>
+            <tr class="searchable-row"><td class="num">4</td><td><strong>Зов Древнего Храма</strong></td><td>Найдите Древний Храм и выберите путь Магии или Технологий</td><td>+3 Золота, +1 SP</td></tr>
+            <tr class="searchable-row"><td class="num">5</td><td><strong>Охотник на чудовищ</strong></td><td>Победите 5 враждебных монстров в диких землях</td><td>+4 Золота, +1 SP</td></tr>
+            <tr class="searchable-row"><td class="num">6</td><td><strong>Искатель забытых рун</strong></td><td>Изучите Заброшенный Монумент [ЛКМ] (найдите на карте [M])</td><td>+3 Золота</td></tr>
+            <tr class="searchable-row"><td class="num">7</td><td><strong>Грабитель руин</strong></td><td>Победите стражей Данжа и откройте Сундук сокровищ [ЛКМ]</td><td>+5 Золота, +1 SP</td></tr>
+            <tr class="searchable-row"><td class="num">8</td><td><strong>Закон торговли</strong></td><td>Посетите Деревню и совершите сделку с торговцем</td><td>+3 Золота</td></tr>
+            <tr class="searchable-row"><td class="num">9</td><td><strong>Убийца титанов</strong></td><td>Сразите любого Мирового Босса (Король Мороза / Автоматон / Матриарх)</td><td>+8 Золота, +2 SP</td></tr>
+            <tr class="searchable-row"><td class="num">10</td><td><strong>Легенда Эфира и Пепла</strong></td><td>Победите 3 Мировых Боссов и станьте владыкой этих земель</td><td>+15 Золота, +3 SP</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Дерево навыков [Tab] (52 узла)</h2>
+      <div class="wiki-card searchable-card">
+<h3>Путь Магии (Эфир)</h3>
+<div class="callout"><strong>Стартовый дар (0 ОН): Азы колдовства</strong>: Стартовый дар Храма. Открывает Ману (100, +1/с), [R] Вспышку Света, [F] Огненный шар, [V] Скачок и рецепт Книги магии.</div>
+<div class="two-col">
+<div><h4>Ветка A: Светлая магия (10 узлов, Тир 1)</h4><table class="wiki-table compact"><thead><tr><th>#</th><th>Навык</th><th>Эффект</th></tr></thead><tbody>
+<tr class="searchable-row"><td class="num">1</td><td><strong>Искра рассвета</strong></td><td>[Крафт:  Посох Света] Личная аура света 3.2м, +3°C защиты от холода.</td></tr>
+<tr class="searchable-row"><td class="num">2</td><td><strong>Руна тепла</strong></td><td>[Крафт:  Ледяная секира] +5°C защиты от мороза и мягкая терморегуляция.</td></tr>
+<tr class="searchable-row"><td class="num">3</td><td><strong>Посох покоя</strong></td><td>Постоянная регенерация здоровья +0.65 HP/с и +10 макс. HP.</td></tr>
+<tr class="searchable-row"><td class="num">4</td><td><strong>Очищающий круг</strong></td><td>+7% магической брони, +2.5°C защиты от холода и бурь.</td></tr>
+<tr class="searchable-row"><td class="num">5</td><td><strong>Светлый фолиант</strong></td><td>+18% урона оружием и заклинаниями, +0.4/с реген Маны.</td></tr>
+<tr class="searchable-row"><td class="num">6</td><td><strong>Клятва ростка</strong></td><td>-20% скорости расхода голода, +15 макс. HP.</td></tr>
+<tr class="searchable-row"><td class="num">7</td><td><strong>Сияющий бастион</strong></td><td>+0.18с неуязвимости в кувырке, -20% КД кувырка, +6% брони.</td></tr>
+<tr class="searchable-row"><td class="num">8</td><td><strong>Печать солнца</strong></td><td>Усиливает личную ауру света до 5.6м и согревает (+5°C).</td></tr>
+<tr class="searchable-row"><td class="num">9</td><td><strong>Благодать ветра</strong></td><td>+14% скорости передвижения и -30% урона от падений.</td></tr>
+<tr class="searchable-row"><td class="num">10</td><td><strong>Апофеоз света</strong></td><td>+35 макс. HP, +22% урона, +1.0 HP/с реген, аура света 6.8м.</td></tr>
+</tbody></table></div>
+<div><h4>Ветка B: Тёмная магия (10 узлов, Тир 1)</h4><table class="wiki-table compact"><thead><tr><th>#</th><th>Навык</th><th>Эффект</th></tr></thead><tbody>
+<tr class="searchable-row"><td class="num">1</td><td><strong>Шёпот пепла</strong></td><td>[Крафт:  Клинок Пустоты] +14% урона и +3°C устойчивости к холоду.</td></tr>
+<tr class="searchable-row"><td class="num">2</td><td><strong>Гримуар тени</strong></td><td>[Крафт:  Ледяная секира] +18% урона оружием и заклинаниями.</td></tr>
+<tr class="searchable-row"><td class="num">3</td><td><strong>Кровавый откуп</strong></td><td>-22% скорости голода и +20 макс. HP.</td></tr>
+<tr class="searchable-row"><td class="num">4</td><td><strong>Руна разложения</strong></td><td>+16% урона по монстрам и боссам, +20 выносливости.</td></tr>
+<tr class="searchable-row"><td class="num">5</td><td><strong>Покров ночи</strong></td><td>+25 макс. HP, +8% брони, +10% скорости бега.</td></tr>
+<tr class="searchable-row"><td class="num">6</td><td><strong>Сгусток мрака</strong></td><td>+10% брони и +0.5/с ускорение восстановления Маны.</td></tr>
+<tr class="searchable-row"><td class="num">7</td><td><strong>Костяная броня</strong></td><td>+14% брони и +20 макс. HP.</td></tr>
+<tr class="searchable-row"><td class="num">8</td><td><strong>Проклятый фолиант</strong></td><td>-22% КД кувырка, +20% урона, +0.5/с реген Маны.</td></tr>
+<tr class="searchable-row"><td class="num">9</td><td><strong>Дыхание пустоты</strong></td><td>+16% скорости, -40% урона от падений, +25 выносливости.</td></tr>
+<tr class="searchable-row"><td class="num">10</td><td><strong>Апофеоз тьмы</strong></td><td>+40% урона, +35 макс. HP, +12% брони.</td></tr>
+</tbody></table></div></div>
+<h4>Эволюции Тира 2 (открываются после 10 вложенных Очков навыков)</h4><div class="card-grid three-col">
+<div class="mini-card searchable-card"><span class="tag tag-purple">Тир 2</span><h5>Благословления и природа</h5><p class="muted small">Чистая специализация Света (Light &gt; 6)</p><ul><li><strong>Древо жизни:</strong> +1.4 HP/с реген, +30 макс. HP, -25% голода.</li><li><strong>Щит святилища:</strong> +16% брони и личный свет 7.5м.</li><li><strong>Гармония сезонов:</strong> +12°C терморегуляции (защита от зимы и летней жары).</li></ul></div>
+<div class="mini-card searchable-card"><span class="tag tag-purple">Тир 2</span><h5>Сумеречная магия</h5><p class="muted small">Гибридная специализация баланса (4–6 / 4–6)</p><ul><li><strong>Грань затмения:</strong> +25% урона, +15% скорости, +25 макс. HP.</li><li><strong>Стабилизатор времени:</strong> -30% КД кувырка, +1.0/с реген Маны.</li><li><strong>Печать равновесия:</strong> +14% брони, +1.0 HP/с реген, +8°C терморегуляции.</li></ul></div>
+<div class="mini-card searchable-card"><span class="tag tag-purple">Тир 2</span><h5>Некромантия и токсины</h5><p class="muted small">Чистая специализация Тьмы (Dark &gt; 6)</p><ul><li><strong>Владыка праха:</strong> +35% урона и +35 макс. HP.</li><li><strong>Миазмы пустоты:</strong> +20% скорости бега и +1.2 HP/с реген.</li><li><strong>Резонанс Шара:</strong> +18% брони и +1.0/с реген Маны.</li></ul></div>
+</div></div>
+      <div style="height:14px;"></div>
+      <div class="wiki-card searchable-card">
+<h3>Путь Технологий (Пепел и Пар)</h3>
+<div class="callout"><strong>Стартовый дар (0 ОН): Эврика</strong>: Стартовый дар Храма. Открывает Концентрацию (100, +1/с), [R] Паровой Форсаж, [V] Паровой рывок и рецепт Журнала инженера.</div>
+<div class="two-col">
+<div><h4>Ветка A: Био-инженерия (10 узлов, Тир 1)</h4><table class="wiki-table compact"><thead><tr><th>#</th><th>Навык</th><th>Эффект</th></tr></thead><tbody>
+<tr class="searchable-row"><td class="num">1</td><td><strong>Полевая алхимия</strong></td><td>[Крафт:  Био-Эликсир] +0.75 HP/с реген и +10 макс. HP.</td></tr>
+<tr class="searchable-row"><td class="num">2</td><td><strong>Метаболическая адаптация</strong></td><td>-28% скорости голода и +20 макс. HP.</td></tr>
+<tr class="searchable-row"><td class="num">3</td><td><strong>Респиратор-фильтр</strong></td><td>+8% брони и защита от ядов, кислот и токсичного снега.</td></tr>
+<tr class="searchable-row"><td class="num">4</td><td><strong>Стимуляторы адреналина</strong></td><td>+16% скорости бега, +30 макс. выносливости, -22% КД кувырка.</td></tr>
+<tr class="searchable-row"><td class="num">5</td><td><strong>Термо-синтез крови</strong></td><td>+8°C терморегуляции против зимнего мороза и летнего зноя!</td></tr>
+<tr class="searchable-row"><td class="num">6</td><td><strong>Клеточный регенератор</strong></td><td>+1.1 HP/с реген здоровья и +25 макс. HP.</td></tr>
+<tr class="searchable-row"><td class="num">7</td><td><strong>Катализатор выносливости</strong></td><td>+40 макс. выносливости и +0.6/с реген Концентрации.</td></tr>
+<tr class="searchable-row"><td class="num">8</td><td><strong>Хим-панцирь</strong></td><td>+14% брони и -30% урона от падений.</td></tr>
+<tr class="searchable-row"><td class="num">9</td><td><strong>Крио-гель охлаждения</strong></td><td>+8°C термозащиты летом/зимой и +18% урона.</td></tr>
+<tr class="searchable-row"><td class="num">10</td><td><strong>Мутаген хищника</strong></td><td>+30% урона, +45 макс. HP, +1.2 HP/с реген, +14% скорости.</td></tr>
+</tbody></table></div>
+<div><h4>Ветка B: Механика и Тесла (10 узлов, Тир 1)</h4><table class="wiki-table compact"><thead><tr><th>#</th><th>Навык</th><th>Эффект</th></tr></thead><tbody>
+<tr class="searchable-row"><td class="num">1</td><td><strong>Паровая ковка</strong></td><td>[Крафт:  Паровой молот] +16% урона и +10% скорости бега.</td></tr>
+<tr class="searchable-row"><td class="num">2</td><td><strong>Паровой реактор</strong></td><td>[Крафт:  Паровое ядро] +25 макс. HP и +30 выносливости.</td></tr>
+<tr class="searchable-row"><td class="num">3</td><td><strong>Экзо-сервоприводы</strong></td><td>+16% скорости, -25% КД кувырка, -35% урона от падений.</td></tr>
+<tr class="searchable-row"><td class="num">4</td><td><strong>Тесла-катушки</strong></td><td>[Крафт:  Тесла-винтовка] +22% урона и +0.6/с реген Концентрации!</td></tr>
+<tr class="searchable-row"><td class="num">5</td><td><strong>Титановый экзоскелет</strong></td><td>[Крафт:  Титан-экзоброня 82%] +35 макс. HP, +14% брони, +6°C термозащиты!</td></tr>
+<tr class="searchable-row"><td class="num">6</td><td><strong>Резервный конденсатор</strong></td><td>+0.9/с реген Концентрации и +30 макс. выносливости.</td></tr>
+<tr class="searchable-row"><td class="num">7</td><td><strong>Гидравлический демпфер</strong></td><td>-50% урона от падений, +12% брони, +12% скорости.</td></tr>
+<tr class="searchable-row"><td class="num">8</td><td><strong>Арсенальный станок</strong></td><td>+28% урона всем оружием и +15 макс. HP.</td></tr>
+<tr class="searchable-row"><td class="num">9</td><td><strong>Крио-турбина</strong></td><td>+10°C терморегуляции (холод/жара) и +16% скорости.</td></tr>
+<tr class="searchable-row"><td class="num">10</td><td><strong>Апофеоз Механики</strong></td><td>+35% урона, +45 макс. HP, +16% брони, +0.8/с Концентрации.</td></tr>
+</tbody></table></div></div>
+<h4>Эволюции Тира 2 (открываются после 10 вложенных Очков навыков)</h4><div class="card-grid three-col">
+<div class="mini-card searchable-card"><span class="tag tag-gold">Тир 2</span><h5>Био-ботаника и Химия</h5><p class="muted small">Чистая специализация Био (Bio &gt; 6): биореакторы и хим-синтез</p><ul><li><strong>[Био] Реактор биотоплива:</strong> +1.4 HP/с реген и +0.9/с реген Концентрации.</li><li><strong>[Био] Симбиоз-теплица:</strong> -35% скорости голода и +35 макс. HP.</li><li><strong>[Химия] Изотопный стержень:</strong> +35% урона и +1.0/с Концентрации.</li><li><strong>[Химия] Токсичный синтез:</strong> +16% брони и +10°C термозащиты.</li></ul></div>
+<div class="mini-card searchable-card"><span class="tag tag-gold">Тир 2</span><h5>Биомех (Киборги)</h5><p class="muted small">Гибридная специализация баланса (4–6 / 4–6)</p><ul><li><strong>Кибер-сердце:</strong> +45 макс. HP, +50 выносливости, +12°C терморегуляции.</li><li><strong>Нейроинтерфейс:</strong> +22% скорости, -30% КД кувырка, +20% урона.</li><li><strong>Автономный экзоскелет:</strong> +18% брони, -30% голода, +1.2 HP/с реген.</li></ul></div>
+<div class="mini-card searchable-card"><span class="tag tag-gold">Тир 2</span><h5>Стимпанк (Паровые титаны)</h5><p class="muted small">Чистая специализация Мех (Mech &gt; 6)</p><ul><li><strong>Бронепоезд-форпост:</strong> +20% брони, +45 макс. HP.</li><li><strong>Паровой титан:</strong> +40% урона и -50% урона от падений.</li><li><strong>Перегретый пар:</strong> +20% скорости и +1.2/с реген Концентрации.</li></ul></div>
+</div></div>
+    </section>
+
+    <footer>
+      Энциклопедия <strong>Legacy of the Ancients Wiki (v0.8.2 Beta)</strong> • Все характеристики, рецепты и навыки синхронизированы напрямую с кодовой базой игры.
+    </footer>
+  </main>
+</div>
+
+<script>
+(function() {
+  const navTabs = document.querySelectorAll('.nav-tab');
+  const topTabs = document.querySelectorAll('#topTabbar button');
+  const panels = document.querySelectorAll('.tab-panel');
+  const titleEl = document.getElementById('articleTitle');
+  const searchInput = document.getElementById('globalSearch');
+  const searchPanel = document.getElementById('searchResultsPanel');
+  const searchSummary = document.getElementById('searchSummary');
+  const searchHits = document.getElementById('searchHits');
+
+  function activateTab(tabId) {
+    navTabs.forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+    topTabs.forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+    panels.forEach(p => {
+      const isAct = p.id === 'tab-' + tabId;
+      p.classList.toggle('active', isAct);
+      if (isAct && p.dataset.title) titleEl.textContent = p.dataset.title;
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  navTabs.forEach(b => b.addEventListener('click', () => activateTab(b.dataset.tab)));
+  topTabs.forEach(b => b.addEventListener('click', () => activateTab(b.dataset.tab)));
+
+  // Category filter for Items
+  document.querySelectorAll('#itemFilters .pill-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#itemFilters .pill-btn').forEach(x => x.classList.remove('active'));
+      btn.classList.add('active');
+      const cat = btn.dataset.filterCat;
+      document.querySelectorAll('#itemsTable tbody tr').forEach(tr => {
+        tr.classList.toggle('hidden-by-filter', cat !== 'Все' && tr.dataset.cat !== cat);
+      });
+    });
+  });
+
+  // Station filter for Recipes
+  document.querySelectorAll('#recipeFilters .pill-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#recipeFilters .pill-btn').forEach(x => x.classList.remove('active'));
+      btn.classList.add('active');
+      const st = btn.dataset.filterStation;
+      document.querySelectorAll('#recipesTable tbody tr').forEach(tr => {
+        tr.classList.toggle('hidden-by-filter', st !== 'Все' && tr.dataset.station !== st);
+      });
+    });
+  });
+
+  // Global instant search across all tabs
+  const tabLabels = {
+    hero: 'Обзор и Герой', mobs: 'Мобы', bosses: 'Боссы', structures: 'Структуры',
+    biomes: 'Биомы', gear: 'Снаряжение', items: 'Предметы', craft: 'Крафт',
+    buildings: 'Постройки', skills: 'Навыки и Квесты'
+  };
+
+  searchInput.addEventListener('input', () => {
+    const q = searchInput.value.trim().toLowerCase();
+    if (!q) {
+      searchPanel.style.display = 'none';
+      document.querySelectorAll('.searchable-row, .searchable-card').forEach(el => {
+        el.style.display = '';
+      });
+      return;
+    }
+    const counts = {};
+    let total = 0;
+    panels.forEach(p => {
+      const tid = p.id.replace('tab-', '');
+      let hits = 0;
+      p.querySelectorAll('.searchable-row, .searchable-card').forEach(el => {
+        const match = el.textContent.toLowerCase().includes(q);
+        el.style.display = match ? '' : 'none';
+        if (match) { hits++; total++; }
+      });
+      if (hits >0) counts[tid] = hits;
+    });
+    searchPanel.style.display = 'block';
+    searchSummary.textContent = total >0 ? `найдено совпадений: ${total}` : 'ничего не найдено';
+    searchHits.innerHTML = '';
+    Object.entries(counts).forEach(([tid, cnt]) => {
+      const chip = document.createElement('button');
+      chip.className = 'search-hit';
+      chip.textContent = `${tabLabels[tid] || tid} (${cnt})`;
+      chip.addEventListener('click', () => activateTab(tid));
+      searchHits.appendChild(chip);
+    });
+    // Auto-switch to first tab with matches if current tab has none
+    const activePanel = document.querySelector('.tab-panel.active');
+    const activeId = activePanel ? activePanel.id.replace('tab-', '') : 'hero';
+    if (!counts[activeId] && Object.keys(counts).length >0) {
+      activateTab(Object.keys(counts)[0]);
+    }
+  });
+
+  // Dark/Light theme toggle
+  const themeBtn = document.getElementById('themeToggle');
+  themeBtn.addEventListener('click', () => {
+    document.body.classList.toggle('dark');
+    const isDark = document.body.classList.contains('dark');
+    themeBtn.textContent = isDark ? 'Пергамент' : 'Тёмный пепел';
+  });
+})();
+</script>
+</body>
+</html>

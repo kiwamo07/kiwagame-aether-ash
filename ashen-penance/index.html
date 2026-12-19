@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+  />
+  <meta name="theme-color" content="#050407" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>ПЕПЕЛ ПОКАЯНИЯ — Gothic Action Roguelite</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2309080e'/%3E%3Cpath d='M14 5h4v22h-4zM7 11h18v4H7z' fill='%23c91d36'/%3E%3Cpath d='M15 6h2v20h-2z' fill='%23e6bd67'/%3E%3C/svg%3E"
+  />
+  <link rel="stylesheet" href="./style.css" />
+  <meta name="robots" content="noindex, nofollow" />
+  <script src="../gate_static.js"></script>
+</head>
+<body>
+  <main id="viewport" aria-label="Игровое поле">
+    <div id="canvas-frame">
+      <canvas id="game-canvas" width="640" height="360" tabindex="0"></canvas>
+    </div>
+
+    <!-- Сенсорное управление: автоматически показывается на тач-устройствах и скрывается при нажатии клавиш -->
+    <div id="touch-controls" class="touch-controls" aria-label="Сенсорное управление">
+      <!-- Верхний правый угол: Debug, Рестарт и Пауза -->
+      <div class="utility-controls">
+        <button
+          type="button"
+          class="touch-btn utility-btn utility-btn-debug utility-btn-mute"
+          data-action="mute"
+          aria-label="Звук"
+        >
+          <span>SFX</span>
+        </button>
+        <button
+          type="button"
+          class="touch-btn utility-btn utility-btn-debug"
+          data-action="debug"
+          aria-label="Режим отладки"
+        >
+          <span>DBG</span>
+        </button>
+        <button
+          type="button"
+          class="touch-btn utility-btn"
+          data-action="restart"
+          aria-label="Рестарт"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M17.65 6.35A7.95 7.95 0 0 0 12 4a8 8 0 1 0 7.75 10h-2.1A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z" />
+          </svg>
+        </button>
+        <button
+          type="button"
+          class="touch-btn utility-btn"
+          data-action="pause"
+          aria-label="Пауза"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="6" y="5" width="4" height="14" rx="1" />
+            <rect x="14" y="5" width="4" height="14" rx="1" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Левая зона: движение Влево / Вправо + кнопки Вверх / Вниз (для удара вверх и отскока от шипов) -->
+      <div class="vertical-aim-zone" aria-label="Направление удара">
+        <button type="button" class="touch-btn aim-btn" data-action="up" aria-label="Вверх">
+          <span>▲</span>
+        </button>
+        <button type="button" class="touch-btn aim-btn" data-action="down" aria-label="Вниз / Отскок">
+          <span>▼</span>
+        </button>
+      </div>
+
+      <div class="dpad-zone" id="touch-dpad" aria-label="Движение">
+        <div class="dpad-btn" data-action="left" aria-label="Влево">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M15.5 5.5 8 12l7.5 6.5V5.5z" />
+          </svg>
+        </div>
+        <div class="dpad-btn" data-action="right" aria-label="Вправо">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M8.5 5.5 16 12l-7.5 6.5V5.5z" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Правая зона: 3 кнопки действий дугой под большой палец -->
+      <div class="action-arc" aria-label="Действия">
+        <button
+          type="button"
+          class="touch-btn action-btn btn-attack"
+          data-action="attack"
+          aria-label="Атака"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M19.5 4.5 13 6l-6.5 6.5 2 2L6 17l1 1 2.5-2.5 2 2L18 11l1.5-6.5zM5 19l2-2 1 1-2 2-1-1z" />
+          </svg>
+          <span>УДАР</span>
+        </button>
+
+        <button
+          type="button"
+          class="touch-btn action-btn btn-dash"
+          data-action="dash"
+          aria-label="Рывок"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 8h9v2.5H4V8zm3 4h11v2.5H7V12zm-3 4h9v2.5H4V16zm12-10 5 6-5 6v-3.5l2.2-2.5L16 9.5V6z" />
+          </svg>
+          <span>РЫВОК</span>
+        </button>
+
+        <button
+          type="button"
+          class="touch-btn action-btn btn-heal"
+          data-action="heal"
+          aria-label="Фляга Пепла"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 3h6v2h-1v3.2l4.4 7.3A3 3 0 0 1 15.8 20H8.2a3 3 0 0 1-2.6-4.5L10 8.2V5H9V3z" />
+          </svg>
+          <span>ФЛЯГА</span>
+        </button>
+
+        <button
+          type="button"
+          class="touch-btn action-btn btn-jump"
+          data-action="jump"
+          aria-label="Прыжок"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 5 5.5 13h4v6h5v-6h4L12 5z" />
+          </svg>
+          <span>ПРЫЖОК</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Выбор 1 из 3 реликвий между Актами -->
+    <div id="relic-overlay" class="relic-overlay" role="dialog" aria-modal="true" aria-hidden="true">
+      <div class="relic-panel">
+        <div id="relic-kicker" class="relic-kicker">ИНКВИЗИТОР ПОВЕРЖЕН • ДАР СОБОРА</div>
+        <h2 id="relic-heading" class="relic-heading">Выберите реликвию перед спуском в Неф</h2>
+        <div id="relic-cards" class="relic-cards"></div>
+        <div class="relic-hint">Нажмите 1 / 2 / 3 или выберите карточку</div>
+      </div>
+    </div>
+
+    <!-- Заглушка вертикальной ориентации -->
+    <div id="rotate-overlay" class="rotate-overlay" role="dialog" aria-modal="true" aria-hidden="true">
+      <div class="rotate-card">
+        <div class="rotate-icon" aria-hidden="true">
+          <svg viewBox="0 0 64 64">
+            <rect x="20" y="10" width="24" height="44" rx="4" fill="none" stroke="currentColor" stroke-width="2.5" />
+            <line x1="28" y1="48" x2="36" y2="48" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+            <path d="M48 20a18 18 0 0 1 2 22" fill="none" stroke="#c91d36" stroke-width="2.5" stroke-linecap="round" />
+            <path d="M52 16v7h-7" fill="none" stroke="#c91d36" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <div class="rotate-kicker">АЛЬБОМНЫЙ РЕЖИМ</div>
+        <h1 class="rotate-title">Поверните телефон горизонтально</h1>
+        <p class="rotate-sub">Игра поставлена на паузу до смены ориентации экрана</p>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

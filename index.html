@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#161412" />
+  <meta name="description" content="Портал игр KIwagame: Legacy of the Ancients v1.1 (3D survival RPG для Windows, Linux и Android) и Пепел Покаяния (2D экшен-рогалик в браузере и архивом)." />
+  <title>KIwagame | Legacy of the Ancients (3D) и Пепел Покаяния (2D)</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/emblem.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+  <meta name="robots" content="noindex, nofollow" />
+  <script src="./gate_static.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-bar">
+      <a class="wordmark" href="#home" data-page-link="home">
+        <span class="wordmark-sigil">KW</span>
+        <span class="wordmark-name">KIwagame</span>
+      </a>
+      <nav class="main-nav" aria-label="Разделы сайта">
+        <a href="#home" class="nav-page active" data-page-link="home">Главная</a>
+        <a href="#game-3d" class="nav-page" data-page-link="game-3d">3D игра</a>
+        <a href="#game-2d" class="nav-page" data-page-link="game-2d">2D игра</a>
+        <a href="./wiki.html">Вики (3D)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- =========================================================
+         ОСНОВНАЯ СТРАНИЦА: ВЫБОР ИГРЫ И БЫСТРОЕ СКАЧИВАНИЕ
+         ========================================================= -->
+    <div id="view-home" class="page-view active" data-page="home">
+      <section class="intro-band">
+        <div class="wrap">
+          <p class="kicker">ПОРТАЛ ИГР / ВЫБЕРИ ЧТО СКАЧАТЬ ИЛИ ЗАПУСТИТЬ</p>
+          <h1>Игры KIwagame</h1>
+          <p class="lead">
+            Два самостоятельных проекта: 3D survival RPG в открытом мире для ПК и Android, а также
+            2D экшен-рогалик с 5 многоэтажными уровнями, который запускается прямо в браузере или локально.
+          </p>
+
+          <div class="hub-grid">
+            <!-- Карточка 1: 3D игра -->
+            <article class="plain-block hub-card">
+              <div class="hub-tag">РАЗДЕЛ 1 • 3D SURVIVAL RPG • WINDOWS / LINUX / ANDROID</div>
+              <h2 class="hub-title">Legacy of the Ancients v1.1</h2>
+              <p class="hub-summary">
+                3D-выживание от первого лица в открытом мире 3000×3000 м с крафтом, строительством базы,
+                4 подземными данжами, 60-метровой пирамидой и 12 многофазными боссами.
+              </p>
+              <dl class="facts-dl hub-dl">
+                <div><dt>Размер мира</dt><dd>3000 × 3000 м + океан</dd></div>
+                <div><dt>Крафт</dt><dd>293 предмета / 401 рецепт</dd></div>
+                <div><dt>Данжи и боссы</dt><dd>4 данжа + пирамида / 12 боссов</dd></div>
+              </dl>
+              <div class="action-row">
+                <button type="button" class="btn btn-primary" data-page-link="game-3d">
+                  Открыть раздел 3D игры
+                </button>
+                <a
+                  href="./downloads/LegacyOfTheAncients-v1.1-win64.zip"
+                  download="LegacyOfTheAncients-v1.1-win64.zip"
+                  class="btn btn-secondary dl-track"
+                  data-build="win64"
+                >
+                  Скачать Windows
+                </a>
+                <a
+                  href="./downloads/LegacyOfTheAncients-v1.1-android.apk"
+                  download="LegacyOfTheAncients-v1.1-android.apk"
+                  class="btn btn-quiet dl-track"
+                  data-build="android"
+                >
+                  Android APK
+                </a>
+              </div>
+            </article>
+
+            <!-- Карточка 2: 2D игра -->
+            <article class="plain-block hub-card hub-card-2d">
+              <div class="hub-tag hub-tag-2d">РАЗДЕЛ 2 • 2D ЭКШЕН-РОГАЛИК • БРАУЗЕР (ПК И ТЕЛЕФОН)</div>
+              <h2 class="hub-title">Пепел Покаяния</h2>
+              <p class="hub-summary">
+                2D экшен-платформер и рогалик на 5 многоэтажных уровней собора и Адскую арену:
+                10 уникальных боссов, 10 реликвий, отскоки от шипов и плотный bullet-hell.
+              </p>
+              <dl class="facts-dl hub-dl">
+                <div><dt>Уровни</dt><dd>5 этажей (3200×600, 3 яруса) + Ад</dd></div>
+                <div><dt>Боссы</dt><dd>8 этажных + 2 финальные формы</dd></div>
+                <div><dt>Прокачка</dt><dd>10 реликвий, Фляга, Грация</dd></div>
+              </dl>
+              <div class="action-row">
+                <a href="./ashen-penance/" class="btn btn-primary">
+                  Играть в браузере
+                </a>
+                <button type="button" class="btn btn-secondary" data-page-link="game-2d">
+                  Открыть раздел 2D игры
+                </button>
+                <a
+                  href="./downloads/AshenPenance-web.zip"
+                  download="AshenPenance-web.zip"
+                  class="btn btn-quiet dl-track"
+                  data-build="ashen2d"
+                >
+                  Скачать ZIP
+                </a>
+              </div>
+            </article>
+          </div>
+
+          <div class="plain-block share-strip">
+            <div>
+              <strong>Ссылка на сайт для друзей</strong>
+              <p class="muted">Всего загрузок на сайте: <span id="dlCounter" class="skeleton-inline" aria-live="polite">0</span></p>
+            </div>
+            <div class="copy-bar share-copy-bar">
+              <code id="lanUrl" class="skeleton-inline">https://kiwamo07.github.io/kiwagame-aether-ash/</code>
+              <button type="button" id="copyLanBtn" class="btn-mini">Копировать</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- =========================================================
+         РАЗДЕЛ 1: 3D ИГРА — LEGACY OF THE ANCIENTS v1.1
+         ========================================================= -->
+    <div id="view-game-3d" class="page-view" data-page="game-3d">
+      <section class="intro-band">
+        <div class="wrap intro-grid">
+          <div class="intro-main">
+            <p class="kicker">РАЗДЕЛ 1 • 3D ИГРА • WINDOWS, LINUX, ANDROID</p>
+            <h1>Legacy of the Ancients v1.1</h1>
+            <p class="lead">
+              3D survival RPG от первого лица на движке Bevy (Rust) с открытым процедурным миром,
+              строительством базы, системой крафта, подземельями и многофазными боссами.
+            </p>
+            <div class="goal-box">
+              <div class="mono goal-label">ЦЕЛЬ ИГРЫ</div>
+              <p>
+                Выжить в открытом мире, добыть ресурсы, отстроить базу с ремесленными станциями,
+                выковать броню и оружие, найти в мире подземные данжи и 60-метровую пустынную пирамиду,
+                победить всех боссов и собрать древние реликвии и ключи сокровищ.
+              </p>
+            </div>
+            <div class="action-row">
+              <a
+                href="./downloads/LegacyOfTheAncients-v1.1-win64.zip"
+                download="LegacyOfTheAncients-v1.1-win64.zip"
+                class="btn btn-primary dl-track"
+                data-build="win64"
+              >
+                Скачать Windows (<span id="heroWinSize" class="skeleton-inline">18 МБ</span>)
+              </a>
+              <a
+                href="./downloads/LegacyOfTheAncients-v1.1-linux64.tar.gz"
+                download="LegacyOfTheAncients-v1.1-linux64.tar.gz"
+                class="btn btn-secondary dl-track"
+                data-build="linux64"
+              >
+                Скачать Linux (<span id="heroLinuxSize" class="skeleton-inline">20 МБ</span>)
+              </a>
+              <a
+                href="./downloads/LegacyOfTheAncients-v1.1-android.apk"
+                download="LegacyOfTheAncients-v1.1-android.apk"
+                class="btn btn-secondary dl-track"
+                data-build="android"
+              >
+                Скачать Android APK
+              </a>
+              <a href="./wiki.html" class="btn btn-quiet">Википедия</a>
+            </div>
+          </div>
+
+          <aside class="facts-ledger" aria-label="Фактические параметры 3D игры">
+            <div class="ledger-title">Факты и цифры (3D)</div>
+            <dl class="facts-dl">
+              <div><dt>Тип игры</dt><dd>3D Survival RPG (1-е лицо)</dd></div>
+              <div><dt>Размер мира</dt><dd>3000 × 3000 м + океан за ±1500 м</dd></div>
+              <div><dt>Предметов</dt><dd>293</dd></div>
+              <div><dt>Рецептов крафта</dt><dd>401 (11 станций)</dd></div>
+              <div><dt>Строительство</dt><dd>70 элементов + Уют базы (1–10)</dd></div>
+              <div><dt>Боссов</dt><dd>12 многофазных (до 3200 HP)</dd></div>
+              <div><dt>Данжи</dt><dd>4 подземных + 60м Пирамида</dd></div>
+              <div><dt>Поселения и НИП</dt><dd>3–5 деревень, 8 НИП, 24 квеста</dd></div>
+            </dl>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section-band">
+        <div class="wrap">
+          <div class="section-head-row">
+            <div>
+              <p class="kicker">КОНТЕНТ 3D ИГРЫ</p>
+              <h2>Мир, мобы, данжи и боссы</h2>
+            </div>
+          </div>
+
+          <div class="two-col-split">
+            <div class="plain-block">
+              <h3>Размер мира и биомы</h3>
+              <ul class="fact-list">
+                <li><strong>Материк:</strong> 3000 × 3000 м (координаты от −1500 до +1500 м) без загрузочных экранов.</li>
+                <li><strong>Густая чаща (300–500 м):</strong> плотный лес с волками и медведями.</li>
+                <li><strong>Великая пустыня (от 500 м):</strong> 60-метровая 3-ярусная пирамида с 4 входами, ловушками, лабиринтом и саркофагом.</li>
+                <li><strong>Хребет Великанов и Бескрайний океан:</strong> снежные горы и открытый океан за границами ±1500 м.</li>
+                <li><strong>Деревни:</strong> 3–5 поселений с проходимыми домами, дверьми, твёрдыми мостами, кузницами и 8 живыми НИП (24 квеста).</li>
+              </ul>
+            </div>
+
+            <div class="plain-block">
+              <h3>Мобы, данжи и 12 боссов</h3>
+              <ul class="fact-list">
+                <li><strong>Обычные мобы:</strong> волки, медведи, призраки на 4 кладбищах, стражи подземелий, культисты (3 лагеря) и Гигантская Акула в океане.</li>
+                <li><strong>4 подземных данжа:</strong> Катакомбы Пепельного Лича, Забытая Кузня Титанов, Хрустальный Собор Эфира, Цитадель Затмения (механика 2 рунических рычагов или ключа данжа).</li>
+                <li><strong>Структуры:</strong> Великая пирамида (босс Мумия с Ключом от сокровищ), 3 Башни колдуна, 4 кладбища, 2 святилища исцеления.</li>
+                <li><strong>12 боссов:</strong> мировые, данжевые и финальный 3-фазный Архонт Эфира и Пепла (до 3200 HP), повторный призыв на Алтаре.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="table-scroll" style="margin-top: 24px;">
+            <table class="release-table">
+              <thead>
+                <tr>
+                  <th>Платформа</th>
+                  <th>Состав сборки</th>
+                  <th>Размер</th>
+                  <th>Скачать</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="release-current">
+                  <td><strong>Windows (x64) v1.1</strong><div class="row-sub">Портативный ZIP без установщика</div></td>
+                  <td><code>LegacyOfTheAncients.exe</code>, ассеты, вики</td>
+                  <td class="mono"><span id="winSize" class="skeleton-inline">18 МБ</span></td>
+                  <td>
+                    <a href="./downloads/LegacyOfTheAncients-v1.1-win64.zip" download="LegacyOfTheAncients-v1.1-win64.zip" class="btn btn-primary btn-table dl-track" data-build="win64">Скачать ZIP</a>
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Linux (x64) v1.1</strong><div class="row-sub">Портативный архив (.tar.gz)</div></td>
+                  <td>Бинарник, <code>run.sh</code>, ассеты</td>
+                  <td class="mono"><span id="linuxSize" class="skeleton-inline">20 МБ</span></td>
+                  <td>
+                    <a href="./downloads/LegacyOfTheAncients-v1.1-linux64.tar.gz" download="LegacyOfTheAncients-v1.1-linux64.tar.gz" class="btn btn-secondary btn-table dl-track" data-build="linux64">Скачать TAR.GZ</a>
+                  </td>
+                </tr>
+                <tr id="android-row">
+                  <td><strong>Android (ARM64) v1.1</strong><div class="row-sub" id="apkSubNote">Подписанный APK со встроенным сенсорным управлением</div></td>
+                  <td>Android 8.0–15, офлайн сохранения</td>
+                  <td class="mono" id="apkSizeCell">44 МБ</td>
+                  <td>
+                    <a id="apkDownloadLink" href="./downloads/LegacyOfTheAncients-v1.1-android.apk" download="LegacyOfTheAncients-v1.1-android.apk" class="btn btn-secondary btn-table dl-track" data-build="android">Скачать APK</a>
+                    <button type="button" id="apkInfoBtn" class="btn btn-quiet btn-table" data-legal="android">Инструкция</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Википедия игры</strong><div class="row-sub">Справочник предметов, рецептов, биомов и боссов</div></td>
+                  <td>HTML-страница в браузере</td>
+                  <td class="mono">145 КБ</td>
+                  <td><a href="./wiki.html" class="btn btn-quiet btn-table">Открыть</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="plain-block" style="margin-top: 20px;">
+            <h3>Управление (3D)</h3>
+            <p class="controls-inline">
+              <code>WASD</code> Ходьба &nbsp;•&nbsp;
+              <code>Space</code> Прыжок &nbsp;•&nbsp;
+              <code>Shift</code> Спринт &nbsp;•&nbsp;
+              <code>Ctrl</code> Кувырок &nbsp;•&nbsp;
+              <code>ЛКМ</code> Атака / добыча &nbsp;•&nbsp;
+              <code>ПКМ</code> Строительство &nbsp;•&nbsp;
+              <code>E</code> Инвентарь и крафт &nbsp;•&nbsp;
+              <code>M</code> Карта &nbsp;•&nbsp;
+              <code>B / C / Z / X</code> Сетка, высота и поворот построек &nbsp;•&nbsp;
+              <code>F1</code> Панель отладки
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- =========================================================
+         РАЗДЕЛ 2: 2D ИГРА — ПЕПЕЛ ПОКАЯНИЯ
+         ========================================================= -->
+    <div id="view-game-2d" class="page-view" data-page="game-2d">
+      <section class="intro-band roguelike-band">
+        <div class="wrap intro-grid">
+          <div class="intro-main">
+            <p class="kicker">РАЗДЕЛ 2 • 2D ИГРА • БРАУЗЕР (ПК И ТЕЛЕФОН) + АРХИВ</p>
+            <h1>Пепел Покаяния</h1>
+            <p class="lead">
+              2D экшен-рогалик и платформер с bullet-hell на HTML5 Canvas (60 FPS). Работает напрямую в
+              браузере на ПК и смартфоне без установки, также доступен локальный архив.
+            </p>
+            <div class="goal-box goal-box-2d">
+              <div class="mono goal-label">ЦЕЛЬ ИГРЫ</div>
+              <p>
+                Пройти 5 многоэтажных уровней собора за один забег, собирая реликвии после каждого этажа,
+                победить случайного босса каждого уровня, одолеть 3-фазного Архиепископа Пепла на 5-м этаже
+                и выжить в секретной финальной битве против его адской формы в Бездне Ада.
+              </p>
+            </div>
+            <div class="action-row">
+              <a href="./ashen-penance/" class="btn btn-primary">
+                Играть в браузере
+              </a>
+              <a href="./ashen-penance/" target="_blank" rel="noopener" class="btn btn-secondary">
+                Открыть в новой вкладке
+              </a>
+              <a
+                href="./downloads/AshenPenance-web.zip"
+                download="AshenPenance-web.zip"
+                class="btn btn-quiet dl-track"
+                data-build="ashen2d"
+              >
+                Скачать ZIP (<span id="zip2dSize" class="skeleton-inline">116 КБ</span>)
+              </a>
+            </div>
+          </div>
+
+          <aside class="facts-ledger roguelike-ledger" aria-label="Фактические параметры 2D игры">
+            <div class="ledger-title">Факты и цифры (2D)</div>
+            <dl class="facts-dl">
+              <div><dt>Тип игры</dt><dd>2D Action Roguelite / Platformer</dd></div>
+              <div><dt>Этажей в забеге</dt><dd>5 этажей + Адская арена</dd></div>
+              <div><dt>Размер этажа</dt><dd>3200 × 600 px (3 яруса по высоте)</dd></div>
+              <div><dt>Боссов всего</dt><dd>10 (8 этажных + 2 финальных)</dd></div>
+              <div><dt>Мобы на этаже</dt><dd>3 вида врагов (2–3 стража на этаж)</dd></div>
+              <div><dt>Реликвий</dt><dd>10 (4 выбора по 1 из 3 за забег)</dd></div>
+              <div><dt>Пул снарядов</dt><dd>До 560 пуль и 36 лучей (60 FPS)</dd></div>
+              <div><dt>Платформы</dt><dd>Браузер (ПК + Тач) / Локальный ZIP</dd></div>
+            </dl>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section-band">
+        <div class="wrap">
+          <div class="section-head-row">
+            <div>
+              <p class="kicker">КОНТЕНТ 2D ИГРЫ</p>
+              <h2>Этажи, мобы, 10 боссов и механики</h2>
+            </div>
+          </div>
+
+          <div class="two-col-split">
+            <div class="plain-block">
+              <h3>Этажи, мобы и прокачка</h3>
+              <ul class="fact-list">
+                <li><strong>5 многоэтажных уровней:</strong> Врата Узников (I), Неф Собора (II), Крипта Костей (III), Башня Ереси (IV), Трон Пепла (V) — в каждом 3 вертикальных яруса, лестницы, односторонние балконы и шипастые рвы для отскоков.</li>
+                <li><strong>3 типа коридорных мобов:</strong> Кающийся (рывок с тесаком), Мутировавший Звонарь (веер снарядов), Кадильщик-Фанатик (вертикальные столпы лучей) — по 2–3 врага на весь уровень.</li>
+                <li><strong>10 реликвий:</strong> Клинок Еретика (+35% урона), Крылья Пепла (двойной прыжок), Клятва Тени (-35% КД рывка), Чаша Покаяния (+35 HP), Кадило Крови (вампиризм), Багровый Гребень (усиление после Грации), Фляга Мученика (+2 фляги), Терновый Венец (волна пепла), Костяной Щит (блок удара раз в 18с), Шпоры Фанатика (+20% бег и выше отскок).</li>
+                <li><strong>Боевые механики:</strong> 2-ударное комбо, удары вверх и вниз, отскок от шипов и врагов (пого), рывок с неуязвимостью и Грацией (снижение КД при пролёте сквозь пулю), Фляга Пепла (лечение).</li>
+              </ul>
+            </div>
+
+            <div class="plain-block">
+              <h3>10 боссов (по 2 варианта на 1–4 этажах + Финал и Ад)</h3>
+              <ul class="fact-list">
+                <li><strong>Этаж I:</strong> Железный Инквизитор (420 HP) <em>или</em> Палач Колокольни (430 HP).</li>
+                <li><strong>Этаж II:</strong> Амальгама Собора (520 HP) <em>или</em> Вдова Мощей (510 HP).</li>
+                <li><strong>Этаж III:</strong> Костяной Серафим (570 HP) <em>или</em> Кадильщик Бездны (580 HP).</li>
+                <li><strong>Этаж IV:</strong> Алый Паладин (640 HP) <em>или</em> Лич Витражей (630 HP).</li>
+                <li><strong>Этаж V (Финал):</strong> 3-фазный Архиепископ Пепла (820 HP) с комбинированными вертикальными и горизонтальными лазерами.</li>
+                <li><strong>Секретная фаза в Аду:</strong> после победы над Архиепископом две гигантские руки утягивают босса и игрока в Ад — на новой арене с бьющими из земли струями огня и призываемыми костяными руками начинается бой против Апофеоза Бездны (960 HP).</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="table-scroll" style="margin-top: 24px;">
+            <table class="release-table">
+              <thead>
+                <tr>
+                  <th>Вариант запуска</th>
+                  <th>Описание</th>
+                  <th>Действие</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="release-current">
+                  <td><strong>Браузерная версия (рекомендуется)</strong><div class="row-sub">Работает сразу на ПК и смартфонах (сенсорные кнопки включаются автоматически)</div></td>
+                  <td>Мгновенный запуск без скачивания, сохранение рекордов в браузере</td>
+                  <td><a href="./ashen-penance/" class="btn btn-primary btn-table">Играть сейчас</a></td>
+                </tr>
+                <tr>
+                  <td><strong>Локальный архив (ZIP)</strong><div class="row-sub">Полная копия игры со встроенным локальным сервером <code>server.py</code></div></td>
+                  <td>Распаковать и запустить <code>python3 server.py</code> (откроется на <code>127.0.0.1:8787</code>)</td>
+                  <td><a href="./downloads/AshenPenance-web.zip" download="AshenPenance-web.zip" class="btn btn-secondary btn-table dl-track" data-build="ashen2d">Скачать ZIP</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="plain-block" style="margin-top: 20px;">
+            <h3>Управление (2D)</h3>
+            <p class="controls-inline">
+              <code>A / D</code> Бег &nbsp;•&nbsp;
+              <code>Space / W</code> Прыжок &nbsp;•&nbsp;
+              <code>S + Space</code> Спуск с платформы &nbsp;•&nbsp;
+              <code>J / ЛКМ</code> Удар &nbsp;•&nbsp;
+              <code>W + Удар</code> Удар вверх &nbsp;•&nbsp;
+              <code>S + Удар</code> Удар вниз / Отскок от шипов &nbsp;•&nbsp;
+              <code>Shift / K</code> Рывок &nbsp;•&nbsp;
+              <code>Q / H</code> Фляга Пепла &nbsp;•&nbsp;
+              <code>M</code> Звук &nbsp;•&nbsp;
+              <code>R</code> Рестарт
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <strong>KIwagame • 2026</strong>
+        <p class="muted">Legacy of the Ancients (3D) и Пепел Покаяния (2D).</p>
+      </div>
+      <div class="footer-nav">
+        <a href="#home" data-page-link="home">Главная</a>
+        <a href="#game-3d" data-page-link="game-3d">3D игра</a>
+        <a href="#game-2d" data-page-link="game-2d">2D игра</a>
+        <a href="./wiki.html">Вики (3D)</a>
+        <button type="button" class="link-btn" data-legal="oferta">Оферта</button>
+        <button type="button" class="link-btn" data-legal="privacy">Политика данных</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Legal & Android Info Modal -->
+  <div class="legal-modal hidden" id="legalModal" role="dialog" aria-modal="true" aria-labelledby="legalTitle">
+    <div class="legal-backdrop" id="legalBackdrop"></div>
+    <div class="legal-sheet">
+      <div class="legal-sheet-head">
+        <h3 id="legalTitle">Документ</h3>
+        <button type="button" id="legalCloseBtn" class="btn-mini">Закрыть</button>
+      </div>
+      <div class="legal-sheet-body" id="legalBody"></div>
+    </div>
+  </div>
+
+  <div class="status-notice" id="statusNotice" role="status" aria-live="polite"></div>
+
+  <script src="./site.js"></script>
+</body>
+</html>
